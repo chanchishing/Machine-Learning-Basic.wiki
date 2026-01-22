@@ -7,8 +7,8 @@ Assume there is a true underlying relationship between an input $x$ and a target
 $$ y = f(x) + \epsilon $$
 
 Where: 
-- $f(x)$ is the true deterministic function.
-- $\epsilon$ is the irreducible error (noise) with mean zero and variance $\sigma^2$
+- $f(x)$ is the true deterministic function
+- $\epsilon$ is the irreducible error (noise) with mean zero and variance $\sigma^2 and independent to $y$
 
   - $E[\epsilon]=0$
   - $Var(\epsilon)=E[\epsilon^2] - (E[\epsilon])^2=\sigma^2$
@@ -21,7 +21,7 @@ Calculate the **Expected Mean Squared Error (MSE) of our model for a new data po
 
 $$ Error(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
 
-### 2 Derivation
+### 3 Derivation
 
 $$
 \begin{alignat*}{4}
@@ -30,6 +30,9 @@ $$
 &&         &=E\left[ (f(x) - \hat{f}(x) + \epsilon)^2  \right] &&  \\
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 + \epsilon^2 + 2(f(x) - \hat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] + E\left[ 2(f(x) - \hat{f}(x))\epsilon \right]&& \because E[A+B]=E[A]+E[B]\\
+&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \hat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
+\text{ independent of } y \\
+&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
 \end{alignat*}
 $$
 
