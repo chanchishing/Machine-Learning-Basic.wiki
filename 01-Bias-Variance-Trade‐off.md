@@ -35,6 +35,7 @@ $$
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \hat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
 \text{ independent of } y \\
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
+&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
 \end{alignat*}
 $$
 
