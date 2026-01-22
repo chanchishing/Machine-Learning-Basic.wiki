@@ -37,6 +37,10 @@ $$
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
 &&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
 &&         &=E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x))^2 \right] + \sigma^2 && \text{minus $E[\hat{f}(x)]$ and add it back to the 1st term} \\
+&&         &=E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x))^2 \right] && \text{ 1} \\
+&&         &~~~~+E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x))^2 \right] && \text{2} \\
+&&         &~~~~+E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x))^2 \right] && \text{3} \\
+&&         &~~~~+ \sigma^2 && \text{3} \\
 \end{alignat*}
 $$
 
