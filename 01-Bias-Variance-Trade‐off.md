@@ -21,27 +21,27 @@ We train a model $\widehat{f}(x)$ on a dataset $D$. Because the dataset $D$ is d
 
 Calculate the **Expected Mean Squared Error (MSE) of our model for a new data point $x$. (Since $x$ is a single data point Expected Mean Squared Error is same as Expected Squared Error).
 
-$$ Error(x) = E\left[ (y - \widehat{f}(x))^2 \right] $$
+$$ MSE(x) = E\left[ (y - \widehat{f}(x))^2 \right] $$
 
 ### 3 Derivation
 
 $$
 \begin{alignat*}{4}
-&&Error(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
-&&         &=E\left[ (f(x) + \epsilon - \widehat{f}(x))^2 \right] && \text{substitute $y = f(x) + \epsilon$} \\
-&&         &=E\left[ (f(x) - \widehat{f}(x) + \epsilon)^2  \right] &&  \\
-&&         &=E\left[ (f(x) - \widehat{f}(x))^2 + \epsilon^2 + 2(f(x) - \widehat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
-&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + E\left[ 2(f(x) - \widehat{f}(x))\epsilon \right]&& \because E[A+B]=E[A]+E[B]\\
-&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \widehat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
+&&MSE(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
+&&       &=E\left[ (f(x) + \epsilon - \widehat{f}(x))^2 \right] && \text{substitute $y = f(x) + \epsilon$} \\
+&&       &=E\left[ (f(x) - \widehat{f}(x) + \epsilon)^2  \right] &&  \\
+&&       &=E\left[ (f(x) - \widehat{f}(x))^2 + \epsilon^2 + 2(f(x) - \widehat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
+&&       &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + E\left[ 2(f(x) - \widehat{f}(x))\epsilon \right]&& \because E[A+B]=E[A]+E[B]\\
+&&       &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \widehat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
 \text{ independent of } y \\
-&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
-&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
-&&         &=E\left[ (f(x) - E[\widehat{f}(x)]) +(E[\widehat{f}(x)] - \widehat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\widehat{f}(x)]$ and add it back to the 1st term} \\
-&&         &~  && \text{expand using } (a+b)^2=a^2+b^2+2ab \\
-&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{call this Term 1} \\
-&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{call this Term 2}\\
-&&         &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{call this Term 3}\\
-&&         &~~~~+ \sigma^2 &&  \\
+&&       &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
+&&       &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
+&&       &=E\left[ (f(x) - E[\widehat{f}(x)]) +(E[\widehat{f}(x)] - \widehat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\widehat{f}(x)]$ and add it back to the 1st term} \\
+&&       &~  && \text{expand using } (a+b)^2=a^2+b^2+2ab \\
+&&       &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{call this Term 1} \\
+&&       &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{call this Term 2}\\
+&&       &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{call this Term 3}\\
+&&       &~~~~+ \sigma^2 &&  \\
 \end{alignat*}
 $$
 
@@ -88,13 +88,13 @@ Putting in all together
 
 $$
 \begin{alignat*}{4}
-&&Error(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
-&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{Term 1 is $Bias^2$} \\
-&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{Term 2 is Variance}\\
-&&         &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{Term 3 is zero}\\
-&&         &~~~~+ \sigma^2 &&  \\
-&&         & &&  \\
-&&Error(x) &=Bias^2+Variance + \sigma^2 && \\
+&&MSE(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
+&&       &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{Term 1 is $\text{Bias}^2$} \\
+&&       &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{Term 2 is Variance}\\
+&&       &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{Term 3 is zero}\\
+&&       &~~~~+ \sigma^2 && \text{Irreducible Error} \\
+&&       & &&  \\
+&&MSE(x) &=\text{Bias}^2+\text{Variance} + \text{Irreducible Error} && \\
 \end{alignat*}
 $$
 
