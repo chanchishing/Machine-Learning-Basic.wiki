@@ -21,25 +21,25 @@ We train a model $\widehat{f}(x)$ on a dataset $D$. Because the dataset $D$ is d
 
 Calculate the **Expected Mean Squared Error (MSE) of our model for a new data point $x$. (Since $x$ is a single data point Expected Mean Squared Error is same as Expected Squared Error).
 
-$$ Error(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
+$$ Error(x) = E\left[ (y - \widehat{f}(x))^2 \right] $$
 
 ### 3 Derivation
 
 $$
 \begin{alignat*}{4}
-&&Error(x) &=E\left[ (y - \hat{f}(x))^2 \right] && \\
-&&         &=E\left[ (f(x) + \epsilon - \hat{f}(x))^2 \right] && \text{substitute $y = f(x) + \epsilon$} \\
-&&         &=E\left[ (f(x) - \hat{f}(x) + \epsilon)^2  \right] &&  \\
-&&         &=E\left[ (f(x) - \hat{f}(x))^2 + \epsilon^2 + 2(f(x) - \hat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
-&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] + E\left[ 2(f(x) - \hat{f}(x))\epsilon \right]&& \because E[A+B]=E[A]+E[B]\\
-&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \hat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
+&&Error(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
+&&         &=E\left[ (f(x) + \epsilon - \widehat{f}(x))^2 \right] && \text{substitute $y = f(x) + \epsilon$} \\
+&&         &=E\left[ (f(x) - \widehat{f}(x) + \epsilon)^2  \right] &&  \\
+&&         &=E\left[ (f(x) - \widehat{f}(x))^2 + \epsilon^2 + 2(f(x) - \widehat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
+&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + E\left[ 2(f(x) - \widehat{f}(x))\epsilon \right]&& \because E[A+B]=E[A]+E[B]\\
+&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] + 2E\left[ (f(x) - \widehat{f}(x) \right] E\left[\epsilon \right]&& \because \epsilon 
 \text{ independent of } y \\
-&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
-&&         &=E\left[ (f(x) - \hat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
-&&         &=E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\hat{f}(x)]$ and add it back to the 1st term} \\
-&&         &=E\left[ (f(x) - E[\hat{f}(x)])^2 \right] && \text{ 1} \\
-&&         &~~~~+E\left[ ((E[\hat{f}(x)] - \hat{f}(x))^2 \right] && \text{2} \\
-&&         &~~~~+E\left[ (f(x) - E[\hat{f}(x)]) +(E[\hat{f}(x)] - \hat{f}(x))^2 \right] && \text{3} \\
+&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
+&&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
+&&         &=E\left[ (f(x) - E[\widehat{f}(x)]) +(E[\widehat{f}(x)] - \widehat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\widehat{f}(x)]$ and add it back to the 1st term} \\
+&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{ 1} \\
+&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \wudehat{f}(x))^2 \right] && \text{2} \\
+&&         &~~~~+2E\left[ (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] && \text{3} \\
 &&         &~~~~+ \sigma^2 && \text{3} \\
 \end{alignat*}
 $$
