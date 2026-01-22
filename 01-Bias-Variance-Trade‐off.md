@@ -37,10 +37,22 @@ $$
 &&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
 &&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
 &&         &=E\left[ (f(x) - E[\widehat{f}(x)]) +(E[\widehat{f}(x)] - \widehat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\widehat{f}(x)]$ and add it back to the 1st term} \\
-&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \because (a+b)^2=a^2+b^2+2ab \\
-&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \\
-&&         &~~~~+2E\left[ (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \\
+&&         &~  && \text{expand using } (a+b)^2=a^2+b^2+2ab \\
+&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{call this Term 1} \\
+&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{call this Term 2}\\
+&&         &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{call this Term 3}\\
 &&         &~~~~+ \sigma^2 &&  \\
+\end{alignat*}
+$$
+
+<br>
+
+For Term 3:
+
+$$
+\begin{alignat*}{4}
+&& \text{Term 3} &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \\
+&&    &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{expand term 3}\\
 \end{alignat*}
 $$
 
