@@ -64,7 +64,7 @@ $$
 \end{alignat*}
 $$
 
-Term 1 is actually the **$Bias^2$**:
+Term 1 is actually the $Bias^2$:
 
 $$
 \begin{alignat*}{4}
@@ -74,10 +74,14 @@ $$
 \end{alignat*}
 $$
 
-Term 2 is actually the **Variance**:
+Term 2 is actually the Variance:
 
 $$
 \begin{alignat*}{4}
 && \text{Term 2}&=E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] && \\
 \end{alignat*}
 $$
+
+$$ X \rightarrow \widehat{f}(x) $$
+
+$$ \mu \rightarrow E[\widehat{f}(x)] $$
