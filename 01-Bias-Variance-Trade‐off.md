@@ -15,5 +15,9 @@ Where:
     
 We train a model $\widehat{f}(x)$ on a dataset $D$. Because the dataset $D$ is drawn randomly from a population, our prediction $\widehat{f}(x)$ is a random variable.
 
+### 2 Objective
 
+Calculate  the **Expected Mean Squared Error (MSE) of our model for a new data point $x$.
+
+$$ \text{Error}(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
 
