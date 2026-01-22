@@ -21,3 +21,15 @@ Calculate the **Expected Mean Squared Error (MSE) of our model for a new data po
 
 $$ Error(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
 
+### 2 Derivation
+
+$$
+\begin{alignat*}{4}
+&&Error(x) &=E\left[ (y - \hat{f}(x))^2 \right] && \\
+&&         &=E\left[ (f(x) + \epsilon - \hat{f}(x))^2 \right] && \text{substitute $y = f(x) + \epsilon$} \\
+&&         &=E\left[ (f(x) - \hat{f}(x) + \epsilon)^2  \right] &&  \\
+&&         &= E\left[ (f(x) - \hat{f}(x))^2 + \epsilon^2 + 2(f(x) - \hat{f}(x))\epsilon \right] && \because (a+b)^2=a^2+b^2+2ab\\
+\end{alignat*}
+$$
+
+
