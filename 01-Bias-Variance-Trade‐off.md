@@ -52,8 +52,10 @@ For Term 3:
 $$
 \begin{alignat*}{4}
 && \text{Term 3} &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \\
-&&    &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{expand term 3}\\
+&&               &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{expand term 3}\\
 \end{alignat*}
 $$
 
-$$ = (f(x) - E[\hat{f}(x)])^2 = \text{Bias}^2 $$
+$$ E\left[ \underbrace{2 (f(x) - E[\widehat{f}(x)])}{\text{Constant}} \cdot \underbrace{(E[\widehat{f}(x)] - \widehat{f}(x))}{\text{Random Variable}} \right] $$
+
+$$ = 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] $$
