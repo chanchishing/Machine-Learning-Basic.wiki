@@ -56,6 +56,7 @@ $$
 &&               &                                                                                   &&  \text{$E[\widehat{f}(x)]$ is also a constant as} \\
 &&               &                                                                                   &&  \text{expectation of a random variable is a constant}\\
 &&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] && \text{factor out constants from expectation}\\
+&&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot \left(E\left[ E[\widehat{f}(x)]\right] - E\left[\widehat{f}(x) \right]\right) && \\
 \end{alignat*}
 $$
 
