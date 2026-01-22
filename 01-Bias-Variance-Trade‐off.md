@@ -53,8 +53,9 @@ $$
 \begin{alignat*}{4}
 && \text{Term 3} &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \\
 &&               &=E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{$f(x)$ is a constant as x is a single data point}\\
-&&               &                                                                                   &&  \text{$E[\widehat{f}(x)]$ is also a constant as expectaion of a random variable is a constant}\\
-&&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] && \\
+&&               &                                                                                   &&  \text{$E[\widehat{f}(x)]$ is also a constant} \\
+&&               &                                                                                   &&  \text{as expectation of a random variable is a constant}\\
+&&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] && \text{factor out constants from expectation}\\
 \end{alignat*}
 $$
 
