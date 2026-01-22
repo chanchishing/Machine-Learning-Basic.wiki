@@ -11,7 +11,9 @@ Where:
 - $\epsilon$ is the irreducible error (noise) with mean zero and variance $\sigma^2$ and independent to $y$
 
   - $E[\epsilon]=0$
-  - $Var(\epsilon)=E[\epsilon^2] - (E[\epsilon])^2=\sigma^2$
+  - $Var(\epsilon)=E[\epsilon^2] - (E[\epsilon])^2=\sigma^2$<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+$=E[\epsilon^2]=\sigma^2$ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $\because E[\epsilon]=0$
     
 We train a model $\widehat{f}(x)$ on a dataset $D$. Because the dataset $D$ is drawn randomly from a population, our prediction $\widehat{f}(x)$ is a random variable.
 
