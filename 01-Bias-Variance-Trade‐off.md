@@ -57,7 +57,8 @@ $$
 &&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] && \text{factor out constants from expectation on scaler}\\
 &&               &                                                                                        && \text{multiple of random variable}\\
 &&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot \left(E\left[ E[\widehat{f}(x)]\right] - E\left[\widehat{f}(x) \right]\right) && \\
-&&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot \left(E\left[\widehat{f}(x)\right] - E\left[\widehat{f}(x) \right]\right) && \\
+&&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot \left(E\left[\widehat{f}(x)\right] - E\left[\widehat{f}(x) \right]\right) && \text{expectation on an expectation}\\
+&&               &=                                                                                                              && \text{is just the inner expectation}\\
 &&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot 0 && \\
 &&               &= 0 && \\
 \end{alignat*}
