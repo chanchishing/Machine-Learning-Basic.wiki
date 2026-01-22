@@ -37,10 +37,10 @@ $$
 &&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + E[\epsilon^2] && \because E[\epsilon]=0 \text{ see setup} \\
 &&         &=E\left[ (f(x) - \widehat{f}(x))^2 \right] + \sigma^2 && \because E[\epsilon^2]=\sigma^2 \text{ see setup} \\
 &&         &=E\left[ (f(x) - E[\widehat{f}(x)]) +(E[\widehat{f}(x)] - \widehat{f}(x)))^2 \right] + \sigma^2 && \text{minus $E[\widehat{f}(x)]$ and add it back to the 1st term} \\
-&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{ 1} \\
-&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] && \text{2} \\
-&&         &~~~~+2E\left[ (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] && \text{3} \\
-&&         &~~~~+ \sigma^2 && \text{3} \\
+&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \because (a+b)^2=a^2+b^2+2ab \\
+&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \\
+&&         &~~~~+2E\left[ (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \\
+&&         &~~~~+ \sigma^2 &&  \\
 \end{alignat*}
 $$
 
