@@ -17,7 +17,7 @@ We train a model $\widehat{f}(x)$ on a dataset $D$. Because the dataset $D$ is d
 
 ### 2 Objective
 
-Calculate  the **Expected Mean Squared Error (MSE) of our model for a new data point $x$.
+Calculate the **Expected Mean Squared Error (MSE) of our model for a new data point $x$. (Since $x$ is a single data point Expected Mean Squared Error is same as Expected Squared Error).
 
-$$ \text{Error}(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
+$$ Error(x) = E\left[ (y - \hat{f}(x))^2 \right] $$
 
