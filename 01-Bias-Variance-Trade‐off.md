@@ -8,7 +8,7 @@ $$ y = f(x) + \epsilon $$
 
 Where: 
 - $f(x)$ is the true deterministic function
-- $\epsilon$ is the irreducible error (noise) with mean zero and variance $\sigma^2 and independent to $y$
+- $\epsilon$ is the irreducible error (noise) with mean zero and variance $\sigma^2$ and independent to $y$
 
   - $E[\epsilon]=0$
   - $Var(\epsilon)=E[\epsilon^2] - (E[\epsilon])^2=\sigma^2$
