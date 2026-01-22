@@ -59,6 +59,3 @@ $$
 \end{alignat*}
 $$
 
-$$ E\left[ \underbrace{2 (f(x) - E[\widehat{f}(x)])}{\text{Constant}} \cdot \underbrace{(E[\widehat{f}(x)] - \widehat{f}(x))}{\text{Random Variable}} \right] $$
-
-$$ = 2 (f(x) - E[\widehat{f}(x)]) \cdot E\left[ E[\widehat{f}(x)] - \widehat{f}(x) \right] $$
