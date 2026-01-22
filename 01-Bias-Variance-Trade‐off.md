@@ -47,7 +47,7 @@ $$
 
 <br>
 
-For Term 3:
+For Term 3 is actually $0$:
 
 $$
 \begin{alignat*}{4}
