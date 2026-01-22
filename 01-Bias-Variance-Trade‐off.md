@@ -79,9 +79,22 @@ Term 2 is actually the Variance:
 $$
 \begin{alignat*}{4}
 && \text{Term 2}&=E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] && \\
+&&              &=Var(\widehat{f}(x)) && \text{as discussed in 1 Setup, $\widehat{f}(x)$ is a random variable} \\
+&&              &                     && \text{definition variance of random variable $X$ is $E[(E[X]-X)^2]$} \\
 \end{alignat*}
 $$
 
-$$ X \rightarrow \widehat{f}(x) $$
+Putting in all together
 
-$$ \mu \rightarrow E[\widehat{f}(x)] $$
+$$
+\begin{alignat*}{4}
+&&Error(x) &=E\left[ (y - \widehat{f}(x))^2 \right] && \\
+&&         &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{Term 1 is $Bias^2$} \\
+&&         &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{Term 2 is Variance}\\
+&&         &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{Term 3 is zero}\\
+&&         &~~~~+ \sigma^2 &&  \\
+&&         & &&  \\
+&&Error(x) &=Bias^2+Variance + \sigma^2 && \\
+\end{alignat*}
+$$
+
