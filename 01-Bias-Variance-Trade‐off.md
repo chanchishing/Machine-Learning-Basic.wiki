@@ -98,4 +98,5 @@ $$
 \end{alignat*}
 $$
 
-MSE is make up of three components, $\text{Bias}^2$, Variance and Irreducible Error. Irreducible Error is error that we cannot change so when we try to minimize MSE by adjusting model complexity we cannot just blindly just to reduce Bias(or Variance), we need to observe the effect of reducing Bias(or Variance) on Variance(or Bias).
+### 4 The trade-off
+MSE is make up of three components, $\text{Bias}^2$, Variance and Irreducible Error. Irreducible Error is error that we cannot change so when we try to minimize MSE by adjusting model complexity we cannot just blindly to reduce Bias(or Variance), we need to observe the effect of reducing Bias(or Variance) on Variance(or Bias).
