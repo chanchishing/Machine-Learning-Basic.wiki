@@ -44,3 +44,4 @@ $$
 \end{alignat*}
 $$
 
+$$ = (f(x) - E[\hat{f}(x)])^2 = \text{Bias}^2 $$
