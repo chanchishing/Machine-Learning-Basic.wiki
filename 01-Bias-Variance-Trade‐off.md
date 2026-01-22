@@ -47,7 +47,7 @@ $$
 
 <br>
 
-For Term 3 is actually $0$:
+Term 3 is actually $0$:
 
 $$
 \begin{alignat*}{4}
@@ -61,6 +61,16 @@ $$
 &&               &                                                                                                              && \text{is just the inner expectation}\\
 &&               &= 2 (f(x) - E[\widehat{f}(x)]) \cdot 0 && \\
 &&               &= 0 && \\
+\end{alignat*}
+$$
+
+Term 1 is actually the **$Bias^2$**:
+
+$$
+\begin{alignat*}{4}
+&&\text{Term 1}&=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{$f(x)$ and $E[\widehat{f}(x)])$ are constant} \\
+&&             &= (f(x) - E[\widehat{f}(x)])^2  && \text{Bias is defined as difference between true value and expected value of estimator} \\
+&&             &= \text{Bias}^2  &&  \\
 \end{alignat*}
 $$
 
