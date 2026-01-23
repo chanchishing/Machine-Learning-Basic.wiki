@@ -48,15 +48,15 @@
 	</thead>
 	<tbody>
 		<tr>
-			<td>$R(f) \)</td>
+			<td>$R(f)$</td>
 			<td><strong>True Risk</strong></td>
-			<td>$\mathbb{E}_{(X,Y)}[L(Y, f(X))] \)</td>
+			<td>$\mathbb{E}_{(X,Y)}[L(Y, f(X))]$</td>
 			<td>The average error over the <strong>entire universe</strong> (infinite data). Uses the Expectation $\mathbb{E} \).</td>
 		</tr>
 		<tr>
-			<td>$\hat{R}_n(f) \)</td>
+			<td>$\hat{R}_n(f)$</td>
 			<td><strong>Empirical Risk</strong></td>
-			<td>$\frac{1}{n}\sum_{i=1}^n L(y_i, f(x_i)) \)</td>
+			<td>$\frac{1}{n}\sum_{i=1}^n L(y_i, f(x_i))$</td>
 			<td>The average error over your <strong>finite training set</strong> of size $n \). Uses simple summation.</td>
 		</tr>
 	</tbody>
