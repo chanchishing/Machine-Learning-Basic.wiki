@@ -61,3 +61,36 @@
 		</tr>
 	</tbody>
 </table>
+
+
+<table>
+	<thead>
+		<tr>
+			<th>Symbol</th>
+			<th>Plain English Name</th>
+			<th>What does it represent?</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>$ \hat{R}_n(\hat{f}_n)$</td>
+			<td><strong>Training Error</strong></td>
+			<td><strong>Your Dashboard Score.</strong> The error rate calculated by your code at the end of training. It is usually optimistically low (biased).</td>
+		</tr>
+		<tr>
+			<td>$ R(\hat{f}_n)$</td>
+			<td><strong>Generalization Error</strong></td>
+			<td><strong>The Reality Check.</strong> How well your trained model actually works in the real world. This is what we want to minimize.</td>
+		</tr>
+		<tr>
+			<td>$ R(f^*)$</td>
+			<td>Approximation Error (Bias)</td>
+			<td><strong>The Limit of the Class.</strong> The best score a model of this type (e.g., Linear) could ever possibly achieve.</td>
+		</tr>
+		<tr>
+			<td>$ \hat{R}_n(f^*)$</td>
+			<td>Ideal's Training Score</td>
+			<td>If the "Best-in-Class" function took your practice test, this is what it would score. (Note: $ \hat{f}_n$ often beats this score by overfitting/memorizing noise).</td>
+		</tr>
+	</tbody>
+</table>
