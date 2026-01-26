@@ -97,4 +97,7 @@
 
 
 
-$\underset{f \in  F}{\operatorname{sup}}|\widehat{R}_n(f)-R(f)|$
+\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|
+
+
+ R(\widehat{f}_n) - R(f^*) \le \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|
