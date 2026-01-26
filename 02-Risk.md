@@ -106,13 +106,16 @@ $$ R(\widehat{f}_n) - R(f^*) \le 2 \underset{f \in  F}{\text{sup}}|\widehat{R}_n
 
 
 
-$$R(\widehat{f}_n)-R(f^*)$$
+
+The above convention allow us to write the risk difference between our best function in class learnt from training data and the theoretical best solution in the function class in the Universe (i.e. generalized outside the training set) as $R(\widehat{f}_n)-R(f^*)$.  Note $$R(\widehat{f}_n)  \ge R(f^\*)$$ because $R(\widehat{f}_n)$ is at least equal to $R(\widehat{f^*)$ because $R(\widehat{f^*)$ is the best model (minimal risk) on universal data.  Therefore $R(\widehat{f}_n)-R(f^*)$ is positive.
+
+
 
 $$
 \begin{alignat*}{4}
-&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \text{Term 1- Generalization Gap Term}\\
-&&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \text{Term 2}\\
-&&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \text{Term 3}\\
+&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \text{call this Term 1- Generalization Gap Term}\\
+&&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \text{call this Term 2}\\
+&&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \text{call Term 3}\\
 \end{alignat*}
 $$
 
