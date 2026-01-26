@@ -110,10 +110,11 @@ $$R(\widehat{f}_n)-R(f^*)$$
 
 $$
 \begin{alignat*}{4}
-&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \text{Generalization Gap Term}\\
-&&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \\
+&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \text{Term 1- Generalization Gap Term}\\
+&&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \text{Term 2}\\
 &&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \\
 \end{alignat*}
 $$
 
-- **Generalization Gap Term** is The difference between how well the learned model works in training set and in Practice (Universe)
+- **Term 1 - Generalization Gap** is The difference between how well the learned model works in training set and in Practice (Universe)
+- **Term 2** is the difference of risk of the learnt function on training data and the theoretical risk of best model on training data, the diff is less or equal to zero (-ve) because $\widehat{f}_n$ is optimized for the training data $R_n$ the theoretical risk of best model on Universe can only at most tie on training data set
