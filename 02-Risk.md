@@ -117,4 +117,4 @@ $$
 $$
 
 - **Term 1 - Generalization Gap** is The difference between how well the learned model works in training set and in Practice (Universe)
-- **Term 2** is the difference of risk of the learnt function on training data and the empirical risk of theoretical best model on training data, the difference is less or equal to zero (-ve) because $\widehat{f}_n$ is optimized for the training data, the theoretical best model $f^*$ can only at best tie with %\widehat{f}_n% on training data set, as $f^*$ is optimized for the universal set of data instead
+- **Term 2** is the difference of risk of the learnt function on training data and the empirical risk of theoretical best model on training data. The difference is less or equal to zero (-ve) because $\widehat{f}_n$ is optimized for the training data, the theoretical best model $f^*$ can only at best tie with %\widehat{f}_n% on the training data set, as $f^*$ is optimized for the universal set of data instead
