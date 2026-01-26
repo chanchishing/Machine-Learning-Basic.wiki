@@ -110,7 +110,7 @@ $$R(\widehat{f}_n)-R(f^*)$$
 
 $$
 \begin{alignat*}{4}
-&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n))]&& \\
+&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \\
 &&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \\
 &&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \\
 \end{alignat*}
