@@ -94,3 +94,7 @@
 		</tr>
 	</tbody>
 </table>
+
+
+
+$$\underset{f \in  F}{\operatorname{sup}}|\widehat{R}_n(f)-R(f)|$$
