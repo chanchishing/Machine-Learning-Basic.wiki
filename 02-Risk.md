@@ -107,7 +107,9 @@ $$ R(\widehat{f}_n) - R(f^*) \le 2 \underset{f \in  F}{\text{sup}}|\widehat{R}_n
 
 
 
-The above convention allow us to write the risk difference between our best function in class learnt from training data and the theoretical best solution in the function class in the Universe (i.e. generalized outside the training set) as $R(\widehat{f}_n)-R(f^*)$.  Note $$R(\widehat{f}_n)  \ge R(f^\*)$$ because $R(\widehat{f}_n)$ is at least equal to $R(\widehat{f^*)$ because $R(\widehat{f^*)$ is the best model (minimal risk) on universal data.  Therefore $R(\widehat{f}_n)-R(f^*)$ is positive.
+The above convention allow us to write the risk difference between our best function in class learnt from training data and the theoretical best solution in the function class in the Universe (i.e. generalized outside the training set) as $R(\widehat{f}_n)-R(f^\*)$ .
+
+Note $R(\widehat{f}_n)  \ge R(f^\*)$ because $R(\widehat{f}_n)$ is at least equal to $R(f^\*)$ because $R(f^\*)$ is the best model (minimal risk) on universal data. As a result we also know $R(\widehat{f}_n)-R(f^*)$ is positive.
 
 
 
