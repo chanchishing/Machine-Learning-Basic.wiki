@@ -100,4 +100,4 @@
 \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|
 
 
- R(\widehat{f}_n) - R(f^*) \le \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|
+$$ R(\widehat{f}_n) - R(f^*) \le \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| $$
