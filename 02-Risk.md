@@ -110,12 +110,7 @@ $$R(\widehat{f}_n)-R(f^*)$$
 
 $$
 \begin{alignat*}{4}
-&&R(\widehat{f}_n)-R(f^*) &= && \\
-&&       &=E\left[ (f(x) - E[\widehat{f}(x)])^2 \right] && \text{Term 1 is $\text{Bias}^2$} \\
-&&       &~~~~+E\left[ ((E[\widehat{f}(x)] - \widehat{f}(x))^2 \right] &&  \text{Term 2 is Variance}\\
-&&       &~~~~+E\left[ 2 (f(x) - E[\widehat{f}(x)]) (E[\widehat{f}(x)] - \widehat{f}(x)) \right] &&  \text{Term 3 is zero}\\
-&&       &~~~~+ \sigma^2 && \text{Irreducible Error} \\
-&&       & &&  \\
-&&MSE(x) &=\text{Bias}^2+\text{Variance} + \text{Irreducible Error} && \\
+&&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n))]&& \\
+&&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] &&
 \end{alignat*}
 $$
