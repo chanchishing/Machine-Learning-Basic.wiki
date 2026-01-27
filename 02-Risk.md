@@ -110,13 +110,13 @@ The above convention allow us to write the risk difference between our best func
 
 Note $R(\widehat{f}_n)  \ge R(f^\*)$ because $R(\widehat{f}_n)$ is at least equal to $R(f^\*)$ because $R(f^\*)$ is the best model (minimal risk) on universal data. As a result we also know $R(\widehat{f}_n)-R(f^*)$ is positive.
 
-
+Add and substract same terms to $R(\widehat{f}_n)-R(f^*)$ and rearrange, we can see $R(\widehat{f}_n)-R(f^*)$ can be group under 3 Terms
 
 $$
 \begin{alignat*}{4}
 &&R(\widehat{f}_n)-R(f^\*)&= [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)]&& \text{call this Term 1- Generalization Gap Term}\\
 &&                        & + [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] && \text{call this Term 2}\\
-&&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \text{call Term 3}\\
+&&                        & + [\widehat{R}_n(f^\*)-R(f^\*)] && \text{call this Term 3}\\
 \end{alignat*}
 $$
 
@@ -125,3 +125,13 @@ $$
 - **Term 2** is the difference of risk of the learnt function on training data and the empirical risk of theoretical best model on training data. The difference is less or equal to zero (-ve) because $\widehat{f}_n$ is optimized for the training data, the theoretical best model $f^\*$ can only at best tie with %\widehat{f}_n% on the training data set, as $f^\*$ is optimized for the universal set of data instead
 
 - **Term 3** is the difference of risk of theoretical best model, $f^\*$, perform on the training data set and the Universe.  If the difference is large it means the picked training data set does not represent the Universe well causing the suppose best model perform bad (or too-good, for super easy data set that don't have any noise the presents in reality) on the training data set.
+
+Applying Triangle Inequality on $R(\widehat{f}_n)-R(f^\*)$:
+
+$$
+\begin{alignat*}{4}
+&&| R(\widehat{f}_n)-R(f^\*)| & \e | [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] |&& \\
+&&                        & + | [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] |&& \\
+&&                        & + | [\widehat{R}_n(f^\*)-R(f^\*)] | && \\
+\end{alignat*}
+$$
