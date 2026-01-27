@@ -126,15 +126,12 @@ $$
 
 - **Term 3** is the difference of risk of theoretical best model, $f^\*$, perform on the training data set and the Universe.  If the difference is large it means the picked training data set does not represent the Universe well causing the suppose best model perform bad (or too-good, for super easy data set that don't have any noise the presents in reality) on the training data set.
 
-Applying Triangle Inequality on $R(\widehat{f}_n)-R(f^\*)$:
+Since the left-hand side is positive and the 2nd term is negative and we are looking for an upper-bound of the left hand side. Applying Triangle Inequality $\mid a + b + c \mid~\le~\mid a \mid + \mid b \mid + \mid c \mid $:
 
 $$
 \begin{alignat*}{4}
-&& \mid R(\widehat{f}_n)-R(f^\*) \mid & \le ~~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
-&&                        &~~~~ + \mid [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] \mid && \\
-&&                        &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
-&& \mid R(\widehat{f}_n)-R(f^\*) \mid & \le ~~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
-&&                        &~~~~ + 0 && \text{we know Term 2 is less than or equal to zero} \\
-&&                        &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
+&& R(\widehat{f}_n)-R(f^\*) & \le ~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
+&&                          &~~~~ + 0 &&  \\
+&&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
 \end{alignat*}
 $$
