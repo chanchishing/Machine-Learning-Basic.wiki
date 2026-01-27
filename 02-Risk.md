@@ -135,7 +135,16 @@ $$
 &&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
 &&                          & && \\
 &&                          & && \\
-&& R(\widehat{f}_n)-R(f^\*) & \le ~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
-&&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
+&& R(\widehat{f}_n)-R(f^\*) & \le ~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \text{Term 1 remains} \\
+&&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \text{Term 3 remains}\\
+\end{alignat*}
+$$
+
+Both Term 1 and Term 3 are Risk difference of $R_n$ and $R$ for a particular $f$ in $F$, and we previously defined $\epsilon$ is the largest risk gap for all $f$ in $F$ of $R_n$ and $R$.  Therefore we can write the bound inequality as 
+
+$$
+\begin{alignat*}{4}
+&& R(\widehat{f}_n)-R(f^\*) & \le 2 \epsilon &&  \\
+&&                          & \le 2 \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
 \end{alignat*}
 $$
