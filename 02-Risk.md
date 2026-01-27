@@ -97,8 +97,7 @@
 
 
 
-
-
+Let's define $\epsilon$ as the largest difference of risk(error) for the worst function within the function class learn from training set applying to the reality (Universe) i.e.
 
 $$ \epsilon = \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| $$
 
