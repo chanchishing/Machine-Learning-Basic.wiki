@@ -110,7 +110,7 @@ The above convention allow us to write the risk difference between our best func
 
 Note $R(\widehat{f}_n)  \ge R(f^\*)$ because $R(\widehat{f}_n)$ is at least equal to $R(f^\*)$ because $R(f^\*)$ is the best model (minimal risk) on universal data. As a result we also know $R(\widehat{f}_n)-R(f^\*)$ is positive.
 
-Add and substract same terms to $R(\widehat{f}_n)-R(f^\*)$ and rearrange, we can see $R(\widehat{f}_n)-R(f^\*)$ can be grouped as 3 Terms
+Add and substract $\widehat{R}_n(\widehat{f}_n)$ and $\widehat{R}_n(f^\*)$ to $R(\widehat{f}_n)-R(f^\*)$ and rearrange, we can see $R(\widehat{f}_n)-R(f^\*)$ can be grouped as 3 Terms
 
 $$
 \begin{alignat*}{4}
@@ -126,12 +126,16 @@ $$
 
 - **Term 3** is the difference of risk of theoretical best model, $f^\*$, perform on the training data set and the Universe.  If the difference is large it means the picked training data set does not represent the Universe well causing the suppose best model perform bad (or too-good, for super easy data set that don't have any noise the presents in reality) on the training data set.
 
-Since the left-hand side is positive and the 2nd term is negative and we are looking for an upper-bound of the left hand side. Applying Triangle Inequality $\mid a + b + c \mid~\le~\mid a \mid + \mid b \mid + \mid c \mid $:
+We have already concluded that $R(\widehat{f}_n)-R(f^\*)$ is positive  and the Term 2 is negative; And we are looking for an upper-bound of $R(\widehat{f}_n)-R(f^\*)$. We can applying Triangle Inequality $\mid a + b + c \mid~\le~\mid a \mid + \mid b \mid + \mid c \mid$, with some careful thought of the sign of $a+b+c, a, b, c$ :
 
 $$
 \begin{alignat*}{4}
-&& R(\widehat{f}_n)-R(f^\*) & \le ~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
+&& R(\widehat{f}_n)-R(f^\*) & \le ~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
 &&                          &~~~~ + 0 &&  \\
+&&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
+&&                          & && \\
+&&                          & && \\
+&& R(\widehat{f}_n)-R(f^\*) & \le ~~~ \mid [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] \mid && \\
 &&                          &~~~~ + \mid [\widehat{R}_n(f^\*)-R(f^\*)] \mid && \\
 \end{alignat*}
 $$
