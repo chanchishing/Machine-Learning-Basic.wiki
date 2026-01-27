@@ -136,7 +136,7 @@ $$
 \end{alignat*}
 $$
 
-Both Term 1 and Term 3 are Risk difference of $R_n$ and $R$ for a particular $f$ in $F$, and we previously defined $\epsilon$ is the largest risk gap for all $f$ in $F$ of $R_n$ and $R$.  Therefore we can write the bound inequality as 
+Both Term 1 and Term 3 are Risk difference of $R_n$ and $R$ for a particular $f$ in $F$, and we previously defined $\epsilon$ is the largest risk gap for all $f$ in $F$ of $R_n$ and $R$, therefore Term 1 and Term 3 must be less or equal to $\epsilon$, we can write the bound inequality as 
 
 $$
 \begin{alignat*}{4}
