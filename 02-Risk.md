@@ -97,16 +97,12 @@
 
 
 
-Let's define $\epsilon$ as the largest difference of risk(error) for the worst function within the function class learn from training set applying to the reality (Universe) i.e.
+Let's define $\epsilon$ as the largest difference of risk(error) for the worst function within the function class learn from training set applying to the reality (Universe) using the above symbol convention i.e.
 
 $$ \epsilon = \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| $$
 
-$$ R(\widehat{f}_n) - R(f^*) \le 2 \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| $$
 
-
-
-
-The above convention allow us to write the risk difference between our best function in class learnt from training data and the theoretical best solution in the function class in the Universe (i.e. generalized outside the training set) as $R(\widehat{f}_n)-R(f^\*)$ .
+The above symbol convention allow us to write the risk difference between our best function in class learnt from training data and the theoretical best solution in the function class in the Universe (i.e. generalized outside the training set) as $R(\widehat{f}_n)-R(f^\*)$ .
 
 Note $R(\widehat{f}_n)  \ge R(f^\*)$ because $R(\widehat{f}_n)$ is at least equal to $R(f^\*)$ because $R(f^\*)$ is the best model (minimal risk) on universal data. As a result we also know $R(\widehat{f}_n)-R(f^\*)$ is positive.
 
