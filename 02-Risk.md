@@ -130,7 +130,7 @@ Applying Triangle Inequality on $R(\widehat{f}_n)-R(f^\*)$:
 
 $$
 \begin{alignat*}{4}
-&&| R(\widehat{f}_n)-R(f^\*)| & \e | [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] |&& \\
+&&| R(\widehat{f}_n)-R(f^\*)| & \le | [R(\widehat{f}_n)-\widehat{R}_n(\widehat{f}_n)] |&& \\
 &&                        & + | [\widehat{R}_n(\widehat{f}_n)-\widehat{R}_n(f^\*)] |&& \\
 &&                        & + | [\widehat{R}_n(f^\*)-R(f^\*)] | && \\
 \end{alignat*}
