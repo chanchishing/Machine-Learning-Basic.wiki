@@ -122,7 +122,7 @@ $$
 
 - **Term 3** is the difference of risk of theoretical best model, $f^\*$, perform on the training data set and the Universe.  If the difference is large it means the picked training data set does not represent the Universe well causing the suppose best model perform bad (or too-good, for super easy data set that don't have any noise the presents in reality) on the training data set.
 
-We have already concluded that $R(\widehat{f}_n)-R(f^\*)$ is positive  and the Term 2 is negative; And we are looking for an upper-bound of $R(\widehat{f}_n)-R(f^\*)$. We can applying Triangle Inequality $\mid a + b + c \mid~\le~\mid a \mid + \mid b \mid + \mid c \mid$, with some careful thought of the sign of $a+b+c, a, b, c$ :
+We have already concluded that $R(\widehat{f}_n)-R(f^\*)$ is positive  and the Term 2 is negative; And we are looking for an upper-bound of $R(\widehat{f}_n)-R(f^\*)$. We can apply Triangle Inequality $\mid a + b + c \mid~\le~\mid a \mid + \mid b \mid + \mid c \mid$, with some careful thought of the sign of $a+b+c, a, b, c$ :
 
 $$
 \begin{alignat*}{4}
