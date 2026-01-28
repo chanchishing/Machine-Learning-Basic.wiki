@@ -142,6 +142,6 @@ Both Term 1 and Term 3 are Risk difference of $R_n$ and $R$ for a particular $f$
 $$
 \begin{alignat*}{4}
 && R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
-&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \because \epsilon = \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| \\
 \end{alignat*}
 $$
