@@ -37,3 +37,5 @@ $$
 
 
 $$ n \ge \frac{C}{(\epsilon_{target})^2} \dots $$
+
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) $$
