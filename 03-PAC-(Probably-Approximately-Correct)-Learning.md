@@ -10,7 +10,7 @@ The Goal: We want a formula where we plug in our desired margin of error ($\epsi
 
 <br>
 
-We have established the Risk gap between of the model we leant form training data set and the theoretical best model is $2 \epsilon$ on reality (universe) data as below:
+We have established the Risk gap between of the model we leant form training data set and the theoretical best model is $2 \epsilon$ on global (reality) data as below:
 
 $$
 \begin{alignat*}{4}
@@ -18,3 +18,17 @@ $$
 &&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
 \end{alignat*}
 $$
+
+Suppose our acceptable (target) error is $\epsilon_{t}$, plug in to the above we have:
+
+$$
+\begin{alignat*}{4}
+&& R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
+&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+\end{alignat*}
+$$
+
+$$ 2 \times \epsilon_{gap} \le \epsilon_{target} \epsilon_{gap} \le \frac{\epsilon_{target}}{2} $$
+
+
+$$ n \ge \frac{C}{(\epsilon_{target})^2} \dots $$
