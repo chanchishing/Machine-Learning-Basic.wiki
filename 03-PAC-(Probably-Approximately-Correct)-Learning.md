@@ -7,3 +7,14 @@ Since Training data set is random data from Reality, we can never be 100% sure o
 - Probably ($1-\delta$) : We want a high probability (confidence) that we fall within that margin of error. We only have a probability of $\delta$ making error
 
 The Goal: We want a formula where we plug in our desired margin of error ($\epsilon$) and the probability ($\delta$) of making that error, could tell us how much data ($n$) we need.
+
+<br>
+
+We have established the Risk gap between of the model we leant form training data set and the theoretical best model is $2 \epsilon$ on reality (universe) data as below:
+
+$$
+\begin{alignat*}{4}
+&& R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
+&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+\end{alignat*}
+$$
