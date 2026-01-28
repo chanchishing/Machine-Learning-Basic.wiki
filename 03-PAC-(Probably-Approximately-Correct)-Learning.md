@@ -10,23 +10,24 @@ The Goal: We want a formula where we plug in our desired margin of error ($\epsi
 
 <br>
 
-We have established the Risk gap between of the model we leant form training data set and the theoretical best model is $2 \epsilon$ on global (reality) data as below:
+We have established the Risk gap between of the model we leant form training data set and the theoretical best model is:
 
 $$
 \begin{alignat*}{4}
-&& R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
-&& R(\widehat{f}_n)-R(f^\*) & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \because \epsilon = \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|\\
+&& R(\widehat{f}_n)-R(f^\*) & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
 \end{alignat*}
 $$
 
-As we want to achieve a target error of $\epsilon_{target}$, then:
+As we want to achieve a target error not larger than $\epsilon_{target}$, that means we want:
 
-$$R(\widehat{f}_n)-R(f^\*)=\epsilon_{target}$$
+$$R(\widehat{f}_n)-R(f^\*) \le \epsilon_{target}$$
+
+Implying the below must be true:
 
 $$
 \begin{alignat*}{4}
-&& \epsilon_{target}             & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
-&& \dfrac\{\epsilon_{target}}{2} & \le \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+&& 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| &\le \epsilon_{target} && \\
+&& \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| &\le \dfrac{\epsilon_{target}}{2} && \\
 \end{alignat*}
 $$
 
