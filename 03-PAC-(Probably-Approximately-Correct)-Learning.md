@@ -28,7 +28,12 @@ $$
 \end{alignat*}
 $$
 
-$$ 2 \times \epsilon_{gap} \le \epsilon_{target} \epsilon_{gap} \le \frac{\epsilon_{target}}{2} $$
+$$
+\begin{alignat*}{4}
+&& 2 \times \epsilon_{gap} &\le \epsilon_{target} && \\ 
+&&\epsilon_{gap}           &\le \frac{\epsilon_{target}}{2} && \\
+\end{alignat*}
+$$
 
 
 $$ n \ge \frac{C}{(\epsilon_{target})^2} \dots $$
