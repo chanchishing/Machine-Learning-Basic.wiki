@@ -2,7 +2,7 @@
 
 Since Training data set is random data from Reality, we can never be 100% sure of anything. We can only deal in probabilities.
 
-- Approximately Correct : We want our error to be small (within a margin of $\epsilon$)
+- Approximately Correct : We want our error to be small (within a margin of $\epsilon_{target}$)
 
 - Probably ($1-\delta$) : We want a high probability (confidence) that we fall within that margin of error. We only have a probability of $\delta$ making error
 
@@ -15,27 +15,22 @@ We have established the Risk gap between of the model we leant form training dat
 $$
 \begin{alignat*}{4}
 && R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
-&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+&& R(\widehat{f}_n)-R(f^\*) & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \because \epsilon = \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)|\\
 \end{alignat*}
 $$
 
-Suppose our acceptable (target) error is $\epsilon_{t}$, plug in to the above we have:
+As we want to achieve a target error of $\epsilon_{target}$, then:
+
+$$R(\widehat{f}_n)-R(f^\*)=\epsilon_{target}$$
 
 $$
 \begin{alignat*}{4}
-&& R(\widehat{f}_n)-R(f^\*) & \le 2~\epsilon &&  \\
-&&                          & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
-\end{alignat*}
-$$
-
-$$
-\begin{alignat*}{4}
-&& 2 \times \epsilon_{gap} &\le \epsilon_{target} && \\ 
-&&\epsilon_{gap}           &\le \frac{\epsilon_{target}}{2} && \\
+&& \epsilon_{target}             & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
+&& \dfrac\{\epsilon_{target}}{2} & \le \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
 \end{alignat*}
 $$
 
 
-$$ n \ge \frac{C}{(\epsilon_{target})^2} \dots $$
+
 
 $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) $$
