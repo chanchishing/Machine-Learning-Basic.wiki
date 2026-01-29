@@ -8,16 +8,26 @@ Model may fit training data too closely and couldn't generalize well for new dat
 
 ## Regularization 
 
-The key idea of regularization is to add penalty for model complexity.  The general form of regularization is:
+The key idea of regularization is to add penalty as a function of model parameter to penalize  model complexity.  The general form of regularization is:
 
 $$\underset{\beta}{\text{min}} \underbrace{\sum_{i=1}^n(y_i=x_i^T\beta)^2}_{Loss} + \underbrace{\lambda \cdot Penalty(\beta)}_{Regularization}$$
 
 where $\lambda \gt 0$ control the strength of penalty, when $\lambda$ is zero there is no penalty.
 
 
+## Types of Regularization
 
+- **L1 Reglarization(Lasso)**: Sum of absolute value of parameter
 
+$$Penalty(\beta)=\sum_{j=1}^p \left| \beta_j \right|$$
 
+- **L2 Reglarization(Ridge)**: Sum of square of parameter
+
+$$Penalty(\beta)=\sum_{j=1}^p \beta_j^2 $$
+
+- **Elastic Net**: Combination of L1 and L2 controlled by a weight $\alpha$
+
+$$Penalty(\beta)=\alpha\sum_{j=1}^p \left| \beta_j \right|+(1-\alpha)\sum_{j=1}^p  \beta_j^2 $$
 
 
 $$
