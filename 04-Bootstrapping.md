@@ -6,7 +6,7 @@ Assuming the original sample is representative of population, If we could repeat
 
 ## Bootstrapping Procedure
 
-**Step 1**:Start with  original dataset of size n
+**Step 1**:Start with  original dataset of size $n$
 
 **Step 2**:Create bootstrap sample:
    - sample n observation with replacement
@@ -16,7 +16,7 @@ Assuming the original sample is representative of population, If we could repeat
 
 **Step 4**:Record statistics of interest (e.g. accuracy, coefficients)
 
-**Step 5**:Repeat B times (B should be large typical B=1000)
+**Step 5**:Repeat $B$ times ($B$ should be large typical $B=1000$)
 
 **Step 6**:Analyze distribution of bootstrap statistics collected
 
@@ -30,4 +30,12 @@ Assuming the original sample is representative of population, If we could repeat
 | - Some data point used multiple times, some may excluded | - All data used for both training and testing |
 | - Good for: confidence intervals standard error | - Good for: model selection, performance estimation |
 
+## Bootstrap for Model Performance
 
+We can slightly modify the Bootstrap Procedure of the above to cross-validate model performance
+
+- In Step 3, collect data points that has not been sampled and use them as the test-set (out-of-bag test set).
+- In Step 4, evaluate and save down model performance using the out-of-bag test-set
+- In Step 6, evaluate overall performance of the $B$ numbers of out-of-bag test-set 
+
+It can also shown that approx. 36.8% (reciprocal of $e$) of the $n$ number of the sample will be in the out-of-bag test set for each repetition of $B$.
