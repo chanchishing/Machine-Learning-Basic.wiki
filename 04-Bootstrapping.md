@@ -19,3 +19,13 @@ Assuming the original sample is representative of population, If we could repeat
 **Step 5**:Repeat B times (B should be large typical B=1000)
 
 **Step 6**:Analyze distribution of bootstrap statistics collected
+
+## Bootstrap vs Cross-Validation
+
+
+| Bootstrap                | Cross-validation                   |
+|--------------------------|------------------------------------|
+| - Estimate uncertainty and variability | - Estimate prediction performance |
+| - Estimate uncertainty and variability | - Estimate prediction performance |
+
+
