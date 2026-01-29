@@ -66,3 +66,12 @@ $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right
 Solve for $n$:
 
 $$n \ge \dfrac{C\cdot d \cdot log(\dfrac{1}{\delta})}{\epsilon^2}$$
+
+Where 
+- $C$ is a constant
+
+- $n~\propto~\dfrac{1}{\epsilon_{target}^2}$
+
+- $n~\propto~log(\dfrac{1}{\delta})$
+
+- $n~\propto~d$
