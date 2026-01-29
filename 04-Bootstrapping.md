@@ -26,6 +26,8 @@ Assuming the original sample is representative of population, If we could repeat
 | Bootstrap                | Cross-validation                   |
 |--------------------------|------------------------------------|
 | - Estimate uncertainty and variability | - Estimate prediction performance |
-| - Estimate uncertainty and variability | - Estimate prediction performance |
+| - Uses sampling with replacement | - Uses each data point exactly once across folds |
+| - Some data point used multiple times, some may excluded | - All data used for both training and testing |
+| - Good for: confidence intervals standard error | - Good for: model selection, performance estimation |
 
 
