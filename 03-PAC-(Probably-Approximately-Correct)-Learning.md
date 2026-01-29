@@ -65,13 +65,15 @@ $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right
 
 Solve for $n$:
 
-$$n \ge \dfrac{C\cdot d \cdot log(\dfrac{1}{\delta})}{\epsilon^2}$$
+$$n \ge \dfrac{C\cdot d \cdot log(\dfrac{1}{\delta})}{\epsilon_{target}^2}$$
 
-Where 
-- $C$ is a constant
+Big $O$ of $n$ is
 
-- $n~\propto~\dfrac{1}{\epsilon_{target}^2}$
+$$O(n)=\left(\dfrac{d \cdot log(\dfrac{1}{\delta})}{\epsilon_{target}^2}\right)$$
 
-- $n~\propto~log(\dfrac{1}{\delta})$
+Where $C$ is a constant and:
+- $n~\propto~\dfrac{1}{\epsilon_{target}^2}$, improve in accuracy (smaller $\epsilon_{target}$) requires quadratic increase in sample size
 
-- $n~\propto~d$
+- $n~\propto~log(\dfrac{1}{\delta})$, improve in certainty (smaller $\delta$) requires logarithmic increase in sample size 
+
+- $n~\propto~d$, increase in model VC complexity (bigger $d$) requires linear increase in sample size (Note $d$ itself is NOT increase linearly from linear model to polynomial model)
