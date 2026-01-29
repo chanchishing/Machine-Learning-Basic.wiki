@@ -53,6 +53,12 @@ If the no. of $f$ in $F$ is finite, say $|F|=M$
 
 $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2M\cdot exp(-2n\cdot(\dfrac{\epsilon_{target}}{2})^2)$$
 
-However, in machine learning the no. of $f$ in $F$ is often infinite.  We need more tools to model it.
+However, in machine learning the no. of $f$ in $F$ is often infinite.  **VC Dimension** provided a solution to it.  VC Dimension is defined as the largest number of point that a function class can _"shatter"_.  For example 
 
+- for a $R^d$ Linear Regression, it is $d+1$
+- for a polynomial classifier of degree $k$, it is $O(d^k)$
+- for a neural networks, it is complex but still finite
 
+For a model With VC Dimension $d$:
+
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 8(2n)^d exp(-\dfrac{n (\dfrac{\epsilon_{target}}{2})^2}{8})$$
