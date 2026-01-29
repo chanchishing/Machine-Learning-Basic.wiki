@@ -22,16 +22,25 @@ As we want to achieve a target error not larger than $\epsilon_{target}$, that m
 
 $$R(\widehat{f}_n)-R(f^\*) \le \epsilon_{target}$$
 
-Implying the below must be true:
+Implying the below must be true for NOT making error bigger than $\epsilon_{target}$:
 
 $$
 \begin{alignat*}{4}
 && 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| &\le \epsilon_{target} && \\
+\end{alignat*}
+$$
+
+Rearrange constant term of the above:
+
+$$
+\begin{alignat*}{4}
 && \underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| &\le \dfrac{\epsilon_{target}}{2} && \\
 \end{alignat*}
 $$
 
+Since we want the Probability of making error greater than $\epsilon_{target}$ not more than $\delta$:
 
 
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le \delta$$
 
-$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) $$
+
