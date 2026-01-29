@@ -47,11 +47,11 @@ The next question is how much data ($n$) we needed to achieve the above ?
 
 It can be shown that **Hoeffding's Inequality** provides an upper bound for a single $f$:
 
-$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2\cdot exp(-2nt^2)$$
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2\cdot exp(-2n\cdot(\dfrac{\epsilon_{target}}{2})^2)$$
 
 If the no. of $f$ in $F$ is finite, say $|F|=M$
 
-$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2M\cdot exp(-2nt^2)$$
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2M\cdot exp(-2n\cdot(\dfrac{\epsilon_{target}}{2})^2)$$
 
 However, in machine learning the no. of $f$ in $F$ is often infinite.  We need more tools to model it.
 
