@@ -10,7 +10,7 @@ The Goal: We want a formula where we plug in our desired margin of error ($\epsi
 
 <br>
 
-We have established the Risk gap between of the model we leant form training data set and the theoretical best model is:
+Risk Generalisation Theory established the Risk gap between of the model we leant form training data set and the theoretical best model is:
 
 $$
 \begin{alignat*}{4}
