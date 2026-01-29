@@ -8,7 +8,7 @@ Model may fit training data too closely and couldn't generalize well for new dat
 
 ## Regularization 
 
-The key idea of regularization is to add penalty as a function of model parameter to penalize  model complexity.  The general form of regularization is:
+The key idea of regularization is to add a penalty function that would growth with $\beta$ so the drop in loss with increase in model complexity will be counterweight by the growth of penalty function.  The general form of regularization is:
 
 $$\underset{\beta}{\text{min}} \underbrace{\sum_{i=1}^n(y_i=x_i^T\beta)^2}_{Loss} + \underbrace{\lambda \cdot Penalty(\beta)}_{Regularization}$$
 
@@ -29,9 +29,10 @@ $$Penalty(\beta)=\sum_{j=1}^p \beta_j^2 $$
 
 $$Penalty(\beta)=\alpha\sum_{j=1}^p \left| \beta_j \right|+(1-\alpha)\sum_{j=1}^p  \beta_j^2 $$
 
+For L1 Regularization if we increase the strength ($\lambda$) of regularization gradually, parameters will get smaller and smaller and shrink to zero, if a parameter reach zero it means the corresponding feature has no effect on the model.  Literally L1 is also a feature selection mechanism.
 
-$$
-\begin{alignat*}{4}
-&& R(\widehat{f}_n)-R(f^\*) & \le 2~\underset{f \in  F}{\text{sup}}|\widehat{R}_n(f)-R(f)| && \\
-\end{alignat*}
-$$
+On the other hand, for L2 Regularization, since it is based on a square function, parameter will not reach exact zero.  No feature is removed from the model. 
+
+## Data-preparation for Regularization
+
+Feature should be scaled before applying regularization so they are in the same scale. It is because the parameters are squared and/or sum and then the regularization parameter is applied to the sum. If the features are no in the same scale, the parameter would vary alot for different features but we want the magnifying effect of $\lambda$ on parameter be the same not affected by their magnitude.
