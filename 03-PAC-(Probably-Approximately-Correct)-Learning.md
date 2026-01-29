@@ -62,3 +62,7 @@ However, in machine learning the no. of $f$ in $F$ is often infinite.  **VC Dime
 For a model With VC Dimension $d$:
 
 $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 8(2n)^d exp(-\dfrac{n (\dfrac{\epsilon_{target}}{2})^2}{8})$$
+
+Solve for $n$:
+
+$$n \ge \dfrac{C\cdot d \cdot log(\dfrac{1}{\delta})}{\epsilon^2}$$
