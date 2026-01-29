@@ -45,6 +45,14 @@ $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right
 
 The next question is how much data ($n$) we needed to achieve the above ?
 
-**Hoeffding's Inequality** provides an upper bound on the  the sum of bounded deviates from its expected value by more than a certain amount. For a single $f$ it is:
+It can be shown that **Hoeffding's Inequality** provides an upper bound for a single $f$:
 
-$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2~exp(-2nt^2)$$
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2\cdot exp(-2nt^2)$$
+
+If the no. of $f$ in $F$ is finite, $|F|=M$
+
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2M\cdot exp(-2nt^2)$$
+
+However, in machine learning the no. of $f$ in $F$ is often infinite.  We need more tools to model it.
+
+
