@@ -1,10 +1,10 @@
-##Bootstrapping##
+## Bootstrapping
 
-Simulate what would happened with different training data set from population by sample with replacement from one training data set and observe Bootstrap Distribution statistics across bootstrap samples.
+Simulate what would happened with different training data set from population by sample with replacement from one training data set and observe Bootstrap Distribution statistics across bootstrap samples.  It has been shown that Bootstrapping works without the need of knowing the underlying distribution.
 
-If we could repeat our study many times with different datasets from the same population, the bootstrap distribution approximates what we'd see
+Assuming the original sample is representative of population, If we could repeat our study many times with different datasets (with replacement) from the original sample, the bootstrap distribution approximates what we'd see (e.g. standard errors of estimates, confidence interval, bias correction, model performance).
 
-##Bootstrapping Procedure##
+## Bootstrapping Procedure
 
 **Step 1**:Start with  original dataset of size n
 
