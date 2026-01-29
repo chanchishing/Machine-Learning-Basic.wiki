@@ -12,7 +12,7 @@ The key idea of regularization is to add penalty as a function of model paramete
 
 $$\underset{\beta}{\text{min}} \underbrace{\sum_{i=1}^n(y_i=x_i^T\beta)^2}_{Loss} + \underbrace{\lambda \cdot Penalty(\beta)}_{Regularization}$$
 
-where $\lambda \gt 0$ control the strength of penalty, when $\lambda$ is zero there is no penalty.
+where $\lambda \gt 0$ control the strength of penalty, when $\lambda$ is zero there is no regularization penalty.
 
 
 ## Types of Regularization
