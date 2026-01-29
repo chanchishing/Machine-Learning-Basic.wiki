@@ -43,4 +43,4 @@ Since we want the Probability of making error greater than $\epsilon_{target}$ n
 
 $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le \delta$$
 
-
+The next question is how much data ($n$) we needed to achieve the above ?
