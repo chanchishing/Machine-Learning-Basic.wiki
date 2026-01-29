@@ -1,5 +1,7 @@
 ### Generalisation of Risk
 
+**Symbol Conventions**
+
 <table>
 	<thead>
 		<tr>
@@ -37,6 +39,7 @@
 	</tbody>
 </table>
 
+<br>
 
 <table>
 	<thead>
@@ -63,6 +66,7 @@
 	</tbody>
 </table>
 
+<br>
 
 <table>
 	<thead>
@@ -96,6 +100,7 @@
 	</tbody>
 </table>
 
+**Intitution**
 
 
 Let's define $\epsilon$ as the largest difference of risk(error) for the worst function within the function class learn from training set applying to the reality (Universe) using the above symbol convention i.e.
