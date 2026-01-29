@@ -45,6 +45,6 @@ $$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right
 
 The next question is how much data ($n$) we needed to achieve the above ?
 
-Hoeffding's Inequality provides an upper bound on the  the sum of bounded deviates from its expected value by more than a certain amount. For a single $\f$ it is:
+**Hoeffding's Inequality** provides an upper bound on the  the sum of bounded deviates from its expected value by more than a certain amount. For a single $f$ it is:
 
-$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le \delta$$
+$$ P\left( \underset{f \in  F}{\text{sup}} \left| \widehat{R}_n(f) - R(f) \right| \gt \dfrac{\epsilon_{target}}{2}\right) \le 2~exp(-2nt^2)$$
