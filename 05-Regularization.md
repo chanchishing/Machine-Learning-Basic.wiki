@@ -33,8 +33,18 @@ For L1 Regularization if we increase the strength ($\lambda$) of regularization 
 
 On the other hand, for L2 Regularization, since it is based on a square function, parameter will not reach exact zero.  No feature is removed from the model. 
 
+## Collinearity and Regularization
+
+First recognize in standard Ordinary Least Squares (OLS) regression, collinearity causes coefficient estimates to become highly unstable with high variance. A small change in the data can drastically flip the magnitude or sign of the coefficients.
+
+**L2 (Ridge) ** - When two features are highly correlated, Ridge regression spreads the coefficient weight equally between them. It tends to shrink the coefficients of correlated predictors toward each other.   It retains all features but reduces their magnitude. It is excellent for prediction when all correlated variables contribute partially to the outcome, but it does not perform feature selection.
+
+**L1 (Lasso) ** - When two features are highly correlated, Lasso will arbitrarily select one of them and shrink the coefficient of the other to zero.  Which variable gets selected and which gets dropped can change randomly due to slight changes in the data or noise.
+
+**Elastic Net ** - Linearly combines the L1 and L2 penalties.  The L2 part of the penalty stabilizes the coefficients (like Ridge), forcing highly correlated features to have similar coefficients. Meanwhile, the L1 part allows for sparsity.  Instead of picking one variable and dropping the rest (Lasso), Elastic Net selects groups of correlated variables together. It will either keep the whole cluster of correlated features or drop them all if the group is irrelevant.  It overcomes the instability of Lasso while still offering feature selection.
+
 ## Data-preparation for Regularization
 
-Feature **SHALL** scaled before applying regularization so they are in the same scale. It is because the parameters are squared and/or sum and then the regularization parameter is applied to the sum. regularization penalties are sensitive to the magnitude of coefficients, which are directly tied to the scale of the features.  If features are not scaled, regularization will unfairly punish the wrong variables.
+Feature **SHALL** be scaled before applying regularization so they are in the same scale. It is because the parameters are squared and/or sum and then the regularization parameter is applied to the sum. regularization penalties are sensitive to the magnitude of coefficients, which are directly tied to the scale of the features.  If features are not scaled, regularization will unfairly punish the wrong variables.   Lasso creates sparse models (feature selection), but in the presence of collinearity, it can be misleading because it discards variables that might actually be physically important.
 
 
