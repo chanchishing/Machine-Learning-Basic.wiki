@@ -35,4 +35,6 @@ On the other hand, for L2 Regularization, since it is based on a square function
 
 ## Data-preparation for Regularization
 
-Feature should be scaled before applying regularization so they are in the same scale. It is because the parameters are squared and/or sum and then the regularization parameter is applied to the sum. If the features are no in the same scale, the parameter would vary alot for different features but we want the magnifying effect of $\lambda$ on parameter be the same not affected by their magnitude.
+Feature **SHALL** scaled before applying regularization so they are in the same scale. It is because the parameters are squared and/or sum and then the regularization parameter is applied to the sum. regularization penalties are sensitive to the magnitude of coefficients, which are directly tied to the scale of the features.  If features are not scaled, regularization will unfairly punish the wrong variables.
+
+
