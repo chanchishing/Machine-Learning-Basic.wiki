@@ -26,7 +26,7 @@ $$\text{arg }\underset{R_1,\cdots R_j}{\text{min}} \sum_{j=1}^J \sum_{i \in R_j}
 
 ## Greedy Residual Sum of Squares (RSS)
 
-Since solving for all regions simultaneously is computationally infeasible, the Greedy RSS  algorithm (aka Recursive Binary Splitting) simplifies the problem by making the best possible choice (the local optimum) at each individual step to create child node.
+Since solving for all regions simultaneously is computationally infeasible, the Greedy RSS  algorithm (aka Recursive Binary Splitting) simplifies the problem by making the best possible choice (the local optimum) at each individual step in creating child node.
 
 At each node, the algorithm iterates through: 
 - Every predictor $(X_{1},X_{2},\dots ,X_{p})$
