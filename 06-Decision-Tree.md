@@ -26,7 +26,7 @@ $$\text{arg }\underset{R_1,\cdots R_j}{\text{min}} \sum_{j=1}^J \sum_{i \in R_j}
 
 ## Greedy Residual Sum of Squares (RSS)
 
-Since solving for all regions simultaneously is computationally infeasible, the Greedy RSS  algorithm (aka Recursive Binary Splitting) simplifies the problem by making the best possible choice at each individual step.
+Since solving for all regions simultaneously is computationally infeasible, the Greedy RSS  algorithm (aka Recursive Binary Splitting) simplifies the problem by making the best possible choice at each individual step in growing child node.
 
 At each node, the algorithm iterates through: 
 - Every predictor $((X_{1},X_{2},\dots ,X_{p})$
@@ -35,3 +35,5 @@ At each node, the algorithm iterates through: 
 It selects the specific pair $(j,s)$ that minimizes the sum of the RSS in the resulting two regions $R_L$ and $R_R$ (left and right child node of tree):
 
 $$\text{minimize\ }\{\sum _{i\in R_{L}(j,s)}(y_{i}-\widehat{y}_{R_{L}})^{2}+\sum _{i\in R_{R}(j,s)}(y_{i}-\widehat{y}_{R_{R}})^{2}\}$$
+
+$(j,s)$ pair refers to the specific feature or predictor variable $(X_{j})$ selected from  dataset (e.g., Age, Income, Temperature).  $s$ is the feature value along that feature-axis where the cut occurs.
