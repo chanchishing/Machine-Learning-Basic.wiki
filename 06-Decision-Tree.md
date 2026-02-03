@@ -24,7 +24,7 @@ $$\text{arg }\underset{R_1,\cdots R_j}{\text{min}} \sum_{j=1}^J \sum_{i \in R_j}
 
 &emsp; $\widehat{y}_{R_j}$ is the mean response of training points that fall in $R_j$, however this is computationally too complex to solve exactly.
 
-## Greedy Residual Sum of Squares (RSS)
+### Greedy Residual Sum of Squares (RSS)
 
 Since solving for all regions simultaneously is computationally infeasible, the Greedy RSS  algorithm (aka Recursive Binary Splitting) simplifies the problem by making the best possible choice (the local optimum) at each individual step in creating child node.
 
