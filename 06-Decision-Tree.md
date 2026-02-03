@@ -39,3 +39,5 @@ $$\min _{j,s}\left[\sum _{i\in R_{L}(j,s)}(y_{i}-\widehat{y}_{R_{L}})^{2}+\sum _
 The $(j,s)$ pair refers to the specific feature or predictor variable $(X_{j})$ selected from  dataset (e.g., Age, Income, Temperature).  $s$ is the feature value along that feature-axis where the cut occurs.
 
 This recursive process continues until a stopping criterion is met (e.g., a maximum depth is reached, or the number of observations in a leaf is too small). The final result is a set of $J$ hyper-rectangles that partition the feature space, where the prediction $\widehat{y}_{R_j}$ is indeed the mean of the points inside.
+
+**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)
