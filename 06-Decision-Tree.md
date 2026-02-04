@@ -57,13 +57,16 @@ _**Decision Tree Classification** using Greedy Entropy/Gini notes can be found [
 
 ## Cost-Complexity (Weakest link) Pruning
 
+### Cost-Complexity Measure
+
 For a full grown tree $T_0$ we minimize the Cost-complexity Objective function as below.  We try look for a subtree in **all** subtrees of $T_0$ that has the minimal sum of RSS and no. of leave nodes ($|T|$) under the influence of a tuning parameter $\alpha$ (if $alpha$ is zero, the cost complexity is the same as RSS).
 
 $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat{y}_{R_{m}})^{2} + \alpha \cdot |T|$$
 
 The above formula all subtrees of $T_0$ is searched $T\subseteq T_{0}$, however the number of possible subtrees can be astronomically large. In practice, we don't check every single one. Instead, a strategy called **Weakest Link Pruning**, it identifies a sequence of "best" subtrees by collapsing nodes that provide the least improvement to the model relative to their complexity:
 
-1. We write the cost-complexity  function above as $R_{\alpha}(T)$, where $R(T)$ is the RSS for regression (or other applicable performance metrics)
+### Finding the Weakest Link
+1. We write the cost-complexity function above as $R_{\alpha}(T)$, where $R(T)$ is the RSS for regression (or other applicable performance metrics)
 
 $$R_\alpha(T) = R(T) + \alpha |T|$$
 
@@ -84,3 +87,13 @@ $$R_\alpha(T) = R(T) + \alpha |T|$$
     Solving for $\alpha$ gives us the **Weakest Link Metric**, denoted as $g(t)$:
 
     $$g(t) = \frac{R(t) - R(T_t)}{|T_t| - 1}$$
+
+    $g(t)$ represents the "error reduction per leaf." The node with the **smallest** $g(t)$ is considered the **"weakest link"** because it contributes the least to the overall accuracy of the tree per unit of complexity.
+
+### The Algorithm
+
+1. **Grow a Large Tree ($T_0$):** Grow the tree to its maximum depth until a stopping criterion is met
+2.  **Calculate $g(t)$:** For every internal node in the tree, calculate the $g(t)$ value.
+3.  **Prune the Weakest Link:** Find the node $t$ with the smallest $g(t)$. Prune its children, turning $t$ into a leaf.
+4.  **Iterate:** Repeat the process on the new, smaller tree. This produces a sequence of subtrees $T_0 > T_1 > T_2 > ... > T_{root}$.
+5.  **Cross-Validation:** Use $K$-fold cross-validation to evaluate the error of each subtree in the sequence. Pick the $\alpha$ (and its corresponding tree) that minimizes the cross-validated error.
