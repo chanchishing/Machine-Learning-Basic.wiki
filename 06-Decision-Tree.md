@@ -63,7 +63,7 @@ $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat
 
 The above formula all subtrees of $T_0$ is searched $T\subseteq T_{0}$, however the number of possible subtrees can be astronomically large. In practice, we don't check every single one. Instead, a strategy called **Weakest Link Pruning**, it identifies a sequence of "best" subtrees by collapsing nodes that provide the least improvement to the model relative to their complexity:
 
-1. We write the cost-complexity  function above as $R_{\alpha}(T)$, where $R(T)$ is the MSE for regression or misclassification rate for classification
+1. We write the cost-complexity  function above as $R_{\alpha}(T)$, where $R(T)$ is the RSS for regression (or other applicable performance metrics)
 
 $$R_\alpha(T) = R(T) + \alpha |T|$$
 
