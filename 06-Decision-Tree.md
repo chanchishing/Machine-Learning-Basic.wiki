@@ -68,3 +68,11 @@ The above formula all subtrees of $T_0$ is searched $T\subseteq T_{0}$, however 
 $$R_\alpha(T) = R(T) + \alpha |T|$$
 
 2. For any internal node $t$, we want to decide if we should prune the subtree $T_t$ (the branches below $t$) and turn $t$ into a leaf node.
+
+- If we **keep** the subtree $T_t$, the cost-complexity of that local section is:
+
+    $$R_\alpha(T_t) = R(T_t) + \alpha |T_t|$$
+
+- If we **prune** the subtree and turn $t$ into a single leaf, the cost-complexity is:
+
+    $$R_\alpha(\{t\}) = R(t) + \alpha(1)$$
