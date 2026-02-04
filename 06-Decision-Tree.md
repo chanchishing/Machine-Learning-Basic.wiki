@@ -40,7 +40,9 @@ The $(j,s)$ pair refers to the specific feature or predictor variable $(X_{j})$ 
 
 This recursive process continues until a stopping criterion is met (e.g., a maximum depth is reached, or the number of observations in a leaf is too small). The final result is a set of $J$ hyper-rectangles that partition the feature space, where the prediction $\widehat{y}_{R_j}$ is indeed the mean of the points inside.
 
-**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)
+<br>
+
+_**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)_
 
 
 ## Tree Pruning
