@@ -45,7 +45,17 @@ This recursive process continues until a stopping criterion is met (e.g., a maxi
 _**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)_
 
 
-## Tree Pruning
+## Overfitting and Tree Pruning
+
+- If we split nodes until leaves have 1 sample, $\text{Rraining error} \rightarrow 0$ but test error will increase as the model learnt all the noise from the training dataset.
+
+- Tree depth has a clear impact on training vs test error, we need to control tree depth (Tree Pruning)
+
+- **Pre-pruning**: specify pruning criteria before tree is built (e.g. specifying max depth, min samples leaf, min samples split)
+
+- **Post-pruning**: Grow the full/large tree, then prune via cost-complexity
+
+
 
 $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat{y}_{R_{m}})^{2} + \alpha \cdot |T|$$
 
