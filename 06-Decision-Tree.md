@@ -43,7 +43,7 @@ This recursive process continues until a stopping criterion is met (e.g., a maxi
 **Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)
 
 
-
+## Tree Pruning
 
 $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat{y}_{R_{m}})^{2} + \alpha \cdot |T|$$
 
