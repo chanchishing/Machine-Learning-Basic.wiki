@@ -42,7 +42,7 @@ This recursive process continues until a stopping criterion is met (e.g., a maxi
 
 <br>
 
-_**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)_
+_**Decision Tree Classification** using Greedy Entropy/Gini notes can be found [here](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-2-%E2%80%90-Classification#decision-tree-induction)_
 
 
 ## Overfitting and Tree Pruning
@@ -55,7 +55,12 @@ _**Decision Tree Classification** using Greedy Entropy/Gini can be found [here](
 
 - **Post-pruning**: Grow the full/large tree, then prune via cost-complexity
 
+## Cost-Complexity (Weaklest link) Pruning
 
+For a full grown tree $T_0$ we write the Cost-complexity Objective function as below, $\alpha$ is a tuning parameter, which re and we look for a tree where we look for a subtree of $T_0$ with $|T|$ no. of node
 
 $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat{y}_{R_{m}})^{2} + \alpha \cdot |T|$$
+
+where
+
 
