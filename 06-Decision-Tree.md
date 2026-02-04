@@ -90,7 +90,7 @@ $$R_\alpha(T) = R(T) + \alpha |T|$$
 
     $g(t)$ represents the "error reduction per leaf." The node with the **smallest** $g(t)$ is considered the **"weakest link"** because it contributes the least to the overall accuracy of the tree per unit of complexity.
 
-### The Algorithm
+### The Weakest Link Algorithm
 
 1. **Grow a Large Tree ($T_0$):** Grow the tree to its maximum depth until a stopping criterion is met
 2.  **Calculate $g(t)$:** For every internal node in the tree, calculate the $g(t)$ value.
