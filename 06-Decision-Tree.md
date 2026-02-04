@@ -76,3 +76,11 @@ $$R_\alpha(T) = R(T) + \alpha |T|$$
 - If we **prune** the subtree and turn $t$ into a single leaf, the cost-complexity is:
 
     $$R_\alpha(\{t\}) = R(t) + \alpha(1)$$
+
+    As we increase $\alpha$ from zero, there will be a specific point where the cost of keeping the subtree equals the cost of pruning it. We find this by setting the two equations equal:
+
+    $$R(t) + \alpha = R(T_t) + \alpha |T_t|$$
+
+    Solving for $\alpha$ gives us the **Weakest Link Metric**, denoted as $g(t)$:
+
+    $$g(t) = \frac{R(t) - R(T_t)}{|T_t| - 1}$$
