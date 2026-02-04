@@ -55,12 +55,14 @@ _**Decision Tree Classification** using Greedy Entropy/Gini notes can be found [
 
 - **Post-pruning**: Grow the full/large tree, then prune via cost-complexity
 
-## Cost-Complexity (Weaklest link) Pruning
+## Cost-Complexity (Weakest link) Pruning
 
-For a full grown tree $T_0$ we write the Cost-complexity Objective function as below, $\alpha$ is a tuning parameter, which re and we look for a tree where we look for a subtree of $T_0$ with $|T|$ no. of node
+For a full grown tree $T_0$ we minimize the Cost-complexity Objective function as below.  We try look for a subtree in **all** subtrees of $T_0$ that has the minimal sum of RSS and no. of leave nodes ($|T|$) under the influence of a tuning parameter $\alpha$ (if $alpha$ is zero, the cost complexity is the same as RSS).
 
 $$\min _{T \subseteq T_0} \sum _{m=1}^{|T|}\sum _{i:x_i\in R_{m}}(y_{i}-\widehat{y}_{R_{m}})^{2} + \alpha \cdot |T|$$
 
-where
+The above formula all subtrees of $T_0$ is searched $T\subseteq T_{0}$, however the number of possible subtrees can be astronomically large. In practice, we don't check every single one. Instead, a strategy called **Weakest Link Pruning** is used:
 
+1. Start with $T_0$
 
+2. Look for the "weakest link" the 
