@@ -70,8 +70,15 @@ By forcing trees to ignore the strongest predictor occasionally, it pushes the t
 
 - Lower Correlation $\rho$: Because the trees are built using different variables, their predictions are less likely to be identical.
 
-- Lower Variance Floor: As we discussed, the variance of the Bagging is $\rho \sigma ^{2}+\frac{1-\rho }{B}\sigma ^{2}$. By reducing $\rho$, Random Forest lowers the "floor" $\rho \sigma ^{2}$, allowing the the algorithm to achieve lower variance than simple Bagging.
+- Lower Variance Floor: As the variance of the Bagging is $\rho \sigma ^{2}+\frac{1-\rho }{B}\sigma ^{2}$. By reducing $\rho$, Random Forest lowers the "floor" $\rho \sigma ^{2}$, allowing the the algorithm to achieve lower variance than simple Bagging.
 
-## MDI
+## Tree Algorithm - Feature Importance (Mean Decrease Impurity MDI)
+
+Mean Decrease Impurity (MDI) is a method for determining feature importance in tree-based algorithms.  The importance of feature $j$ based on how much it decreases the "impurity" (randomness) of the data at each split: 
 
 $$\Delta I(t, j) = n_t I(t) - n_L I(L) - n_R I(R)$$
+
+- $n_{t}$: Number of samples reaching the current node.
+- $I(t)$: Current impurity (e.g., Gini for classification or MSE for regression).
+- $n_{L},n_{R}$: Number of samples sent to the left and right child nodes.
+- $I(L),I(R)$: Impurity of the resulting child nodes. 
