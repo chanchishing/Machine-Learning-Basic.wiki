@@ -71,3 +71,7 @@ By forcing trees to ignore the strongest predictor occasionally, it pushes the t
 - Lower Correlation $\rho$: Because the trees are built using different variables, their predictions are less likely to be identical.
 
 - Lower Variance Floor: As we discussed, the variance of the Bagging is $\rho \sigma ^{2}+\frac{1-\rho }{B}\sigma ^{2}$. By reducing $\rho$, Random Forest lowers the "floor" $\rho \sigma ^{2}$, allowing the the algorithm to achieve lower variance than simple Bagging.
+
+## MDI
+
+$$\Delta I(t, j) = n_t I(t) - n_L I(L) - n_R I(R)$$
