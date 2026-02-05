@@ -15,4 +15,9 @@
 - Unlike some models that solve for all parameters at once, Boosting is "stagewise." It finds the best next step without changing what was already built. 
 
     $$(h_m, \gamma_m) = \arg \min_{h \in \mathcal{H}, \gamma \in \mathbb{R}} \sum_{i=1}^n L(y_i, \hat{f}_{m-1}(x_i) + \gamma h(x_i))$$
+
+    $$(h_m, \gamma_m) = \underset{h \in \mathcal{H}, \gamma \in \mathbb{R}}{\text{argmin}} \sum\limits_{i=1}^n L(y_i, \hat{f}_{m-1}(x_i) + \gamma h(x_i))$$
+
+    $$\text{arg }\underset{R_1,\cdots R_j}{\text{min}} \sum_{j=1}^J \sum_{i \in R_j}(y_i -\widehat{y}_{R_j})^2 $$
+
  
