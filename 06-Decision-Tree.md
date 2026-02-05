@@ -10,9 +10,9 @@
 
 **Cons:**
 
-- Tend to overfit, tree grow too deep (tall)
+- Tend to overfit, tree grow too deep (tall), meaning high variance
 
-- Instability to small data changes
+- Instability to small data changes, meaning high variance
 
 ## Tree-based Regression
 
