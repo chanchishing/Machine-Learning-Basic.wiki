@@ -24,3 +24,27 @@ $~~~~~~~~~\gamma ~h(x_{i})$: The new addition we are trying to optimize.
 $~~~~~~~~~L(\dots )$: The loss function we want to minimize (e.g., how far off our total prediction is from the truth $y_{i}$) 
 
 $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized) the sum of loss function $L(\dots )$ for all data points
+
+### The Negative Gradient as a Residual
+For a squared error loss function $L(y, \hat{y}) = (y - \hat{y})^2$, the negative gradient is calculated as:
+
+$$r_i^{(m)} = -\left[ \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right]_{\hat{y} = \hat{f}_{m-1}(x_i)} = y_i - \hat{f}_{m-1}(x_i)$$
+
+**Key Takeaways:**
+* **Optimization:** We treat the current predictions $\hat{f}_{m-1}(x_i)$ as parameters to be updated.
+* **Direction:** The negative gradient tells us which way to "nudge" the prediction to decrease loss.
+* **Generality:** While it equals the simple residual for squared error, this formula allows us to derive boosting steps for other losses (like Log-Loss for classification).
+
+Starting with Squared Error Loss:
+$$L(y_i, \hat{y}) = (y_i - \hat{y})^2$$
+
+Applying the Chain Rule:
+$$\frac{\partial L}{\partial \hat{y}} = 2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y})$$
+$$\frac{\partial L}{\partial \hat{y}} = -2(y_i - \hat{y})$$
+
+The negative gradient (pseudo-residual) is:
+$$r_i^{(m)} = - \frac{\partial L}{\partial \hat{y}} = 2(y_i - \hat{y})$$
+
+After dropping the constant factor 2 (which is absorbed by the learning rate):
+$$r_i^{(m)} \approx y_i - \hat{y}$$
+
