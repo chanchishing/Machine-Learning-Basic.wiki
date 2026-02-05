@@ -1,3 +1,41 @@
+## Wisdom of the Crowd
 
+"Wisdom of the Crowd" suggests that a collection of weak learners (models that perform slightly better than random chance) can be combined to form a strong learner
+
+For this to work, two conditions must be met:
+- Diversity: The individual models must make different types of errors.
+- Independence: The learns are independent to each other (In Practice/Approximation, the less correlated produce the better result).
+
+## Bagging
+
+**Bagging** (short for **Bootstrap Aggregating**) is a technique that reduces the variance of an algorithm (like a deep Decision Tree) by training multiple versions of it and combining their results.  Bagging implements this "Wisdom" by transforming individual models into a "crowd" of experts
+
+Bagging consists of two main steps:
+
+**Bootstrapping:** Creating many random subsets of your data by sampling with replacement. This means some data points appear multiple times in a subset, while others are left out.
+
+**Aggregating:** Training a separate model on each of these subsets and then combining their predictions.
+For Classification: Use Majority Voting (the "most popular" class wins).
+For Regression: Use Averaging (the mean of all predictions).
+
+### Bagging can produce better performance than a single  predictor because:
+
+**Diversity (via Bootstrapping)**: A wise crowd must be diverse to avoid groupthink. By training each model on a slightly different "bootstrap" version of the data, we ensure each model sees a unique perspective.
+
+**Canceling Noise**: Every individual expert (model) has their own "noise" or errors. When you average them, the high guesses and low guesses cancel each other out, leaving only the "true" underlying signal.
+
+**Stability**: While one "expert" might be overly sensitive to a specific outlier in the data, the crowd as a whole remains stable because most members didn't even see that outlier during their training.
+
+When aggregating $B$ independent learners $f_{b}(x)$, we average out the result of each individual learner:
+
+$$\hat{f}_{bag}(x) = \frac{1}{B} \sum_{b=1}^{B} f_b(x)$$
+
+By the Law of Large Numbers (LLM), increasing the number of learner $B$, $\hat{f}_{bag}(x)$ will converge to the expectation of the learners $E[f(x)]$.  However, note if $f(x)$ is biased when compare to the true value, $E[f(x)]$ is also biased.  
+
+
+the variance of the average prediction is significantly lower than that of a single learner. 
+
+
+By the Law of Large Numbers (LLM), increasing the number of learner in Bagging
 
 $P(X > \frac{n}{2}) = \sum_{k=\lceil \dfrac{n}{2} \rceil}^{n} \binom{n}{k} \epsilon^k (1-\epsilon)^{n-k}$
