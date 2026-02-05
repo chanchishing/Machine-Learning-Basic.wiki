@@ -54,3 +54,20 @@ $$\text{Var}(\hat{f}_{bag}) = \rho \sigma^2 + \frac{1-\rho}{B} \sigma^2$$
 - Term 1 $(\rho \sigma ^{2})$: is the variance due to model similarity, it disappear if $\rho=0$.
 
 - Term 2 $(\frac{1-\rho }{B}\sigma ^{2})$: is the variance that shrinks as we add more learners $B$ and the effect of $B$ decrease as $\rho$ increase. 
+
+## Random Forest - trying to resolve Correlation Problem of Bagging
+
+In a standard Bagged Decision Tree, the algorithm looks at **every available feature** to find the best split. If one feature is a very strong predictor, almost every tree from each Bootstrap sample will choose that same feature for the top split. This makes the trees of each Bootstrap sample look very similar, resulting in a high correlation coefficient $\rho$.
+
+Random Forest changes this with a technique called **Feature Bagging** (or the Random Subspace Method): 
+
+- For the tree of each Bootstrap sample, and for every single split within that tree, the algorithm randomly selects a subset of $m$ predictors from the total $p$ available predictors. 
+- The algorithm is only allowed to choose the best split from that subset of $m$ features for that split.
+
+By forcing trees to ignore the strongest predictor occasionally, it pushes the trees to find other patterns they would have otherwise ignored.
+
+- Increased Diversity: Trees become "specialists" in different feature sets.
+
+- Lower Correlation $\rho$: Because the trees are built using different variables, their predictions are less likely to be identical.
+
+- Lower Variance Floor: As we discussed, the variance of the Bagging is $\rho \sigma ^{2}+\frac{1-\rho }{B}\sigma ^{2}$. By reducing $\rho$, Random Forest lowers the "floor" $\rho \sigma ^{2}$, allowing the the algorithm to achieve higher accuracy than simple Bagging.
