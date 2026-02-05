@@ -23,4 +23,4 @@ $~~~~~~~~~\gamma ~h(x_{i})$: The new addition we are trying to optimize.
 
 $~~~~~~~~~L(\dots )$: The loss function we want to minimize (e.g., how far off our total prediction is from the truth $y_{i}$) 
 
-$~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized) the loss function $L(\dots )$
+$~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized) the sum of loss function $L(\dots )$ for all data points
