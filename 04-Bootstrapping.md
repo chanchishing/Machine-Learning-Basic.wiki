@@ -38,4 +38,8 @@ We can slightly modify the Bootstrap Procedure of the above to cross-validate mo
 - In Step 4, evaluate and save down model performance using the out-of-bag test-set
 - In Step 6, evaluate overall performance of the $B$ numbers of out-of-bag test-set 
 
-It can also shown that approx. 36.8% (reciprocal of $e$) of the $n$ number of the sample will be in the out-of-bag test set for each repetition of $B$.
+Approx. 36.8% (reciprocal of $e$) of the $n$ number of the sample will be in the out-of-bag test set for each repetition of $B$, if $n$ is large.
+
+For a dataset with $n$ rows. The probability of a row is not drawn in a single draw is $(1-\dfrac{1}{n})$.  In bootstrapping we draw $n$ times with replacement and each  draw is independent, Therefore:
+
+$$\left(1 - \frac{1}{n}\right)^n \to e^{-1} \approx 0.368 \quad \text{as} \quad n \to \infty$$
