@@ -6,13 +6,13 @@
 
 $$\hat{f}_M(x) = \sum_{m=0}^{M} \gamma_m h_m(x)$$
 
-      where:
+       where:
  
-      $h_{m}(x)$: The "weak" or "simple" learner (e.g., a shallow decision tree) added at step $m$.
+$~~~~~~~~~h_{m}(x)$: The "weak" or "simple" learner (e.g., a shallow decision tree) added at step $m$.
 
-      $\gamma _{m}$: The weight or "step size" assigned to that specific learner.
+$~~~~~~~~~\gamma _{m}$: The weight or "step size" assigned to that specific learner.
 
-      $M$: The total number of iterations or models in the ensemble. 
+$~~~~~~~~~M$: The total number of iterations or models in the ensemble. 
 
 - Unlike some models that solve for all parameters at once, Boosting is "stagewise." It finds the best next step without changing what was already built. 
 
