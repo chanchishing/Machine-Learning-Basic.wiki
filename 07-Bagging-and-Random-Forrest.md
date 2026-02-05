@@ -42,3 +42,15 @@ $$
 &&  & = \dfrac{\sigma^2}{B} && \text{variance of Bagging result decrease if $B$ increase} \\
 \end{alignat*}
 $$
+
+## Problem of Bagging - Correlated Bootstrap Sample
+
+The effect of variance decrease of Bagging rely on the assumption that learners are independent.  However, because every bootstrap sample is drawn from the same fixed training set , the resulting models are not fully independent. They share many of the same observations, which leads to positive correlation coefficient (\(\rho >0\)) between their predictions.
+
+If we assume each learner has variance $\sigma ^{2}$ and the correlation between any two learners is $\rho$, the variance of Bagging is found to be:
+
+$$\text{Var}(\hat{f}_{bag}) = \rho \sigma^2 + \frac{1-\rho}{B} \sigma^2$$
+
+- Term 1 $(\rho \sigma ^{2})$: is the variance due to model similarity, it disappear if $\rho=0$.
+
+- Term 2 $(\frac{1-\rho }{B}\sigma ^{2})$: is the variance that shrinks as we add more learners $B$ and the effect of $B$ decrease as $\rho$ increase. 
