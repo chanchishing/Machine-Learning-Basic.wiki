@@ -38,7 +38,7 @@ $$
 \begin{alignat*}{4}
 && Var\left(\hat{f}_{bag}(x)\right) & = Var \left(\dfrac{1}{B} \sum_{b=1}^{B} f_b(x)\right) && \text{plug in the definition of $\hat{f}_{bag}(x)$} \\
 &&  & = \dfrac{1}{B^2}~Var \left( \sum_{b=1}^{B} f_b(x)\right) && \because Var(cA)=c^2Var(A) \text{variance of scaler multiple of random variable} \\
-&&  & = \dfrac{1}{B^2}~B \sigma^2 && \because \text{assume variance of all $f(x)$ is $\sigma^2$} \\
+&&  & = \dfrac{1}{B^2}~B \sigma^2 && \because \text{assume variance of all $f(x)$ is $\sigma^2$ and $f(x)$ are independent} \\
 &&  & = \dfrac{\sigma^2}{B} &&  \\
 \end{alignat*}
 $$
