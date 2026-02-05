@@ -51,7 +51,7 @@ If we assume each learner has variance $\sigma ^{2}$ and the correlation between
 
 $$\text{Var}(\hat{f}_{bag}) = \rho \sigma^2 + \frac{1-\rho}{B} \sigma^2$$
 
-- Term 1 $(\rho \sigma ^{2})$: is the variance due to model similarity, it disappear if $\rho=0$.
+- Term 1 $(\rho \sigma ^{2})$: is the variance due to model similarity floor, the floor disappears if $\rho=0$.
 
 - Term 2 $(\frac{1-\rho }{B}\sigma ^{2})$: is the variance that shrinks as we add more learners $B$ and the effect of $B$ decrease as $\rho$ increase. 
 
