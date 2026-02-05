@@ -32,10 +32,6 @@ $$\hat{f}_{bag}(x) = \frac{1}{B} \sum_{b=1}^{B} f_b(x)$$
 
 By the Law of Large Numbers (LLM), increasing the number of learner $B$, $\hat{f}_{bag}(x)$ will converge to the expectation of the learners $E[f(x)]$.  However, note if $f(x)$ is biased when compare to the true value, $E[f(x)]$ is also biased.  
 
+Assuming Independency, it can be shown that the variance of the average prediction is significantly lower than that of a single learner.  Assume the variance of variance of all $f(x)$ is $\sigma^2$. The variance of Bagging result is 
 
-the variance of the average prediction is significantly lower than that of a single learner. 
-
-
-By the Law of Large Numbers (LLM), increasing the number of learner in Bagging
-
-$P(X > \frac{n}{2}) = \sum_{k=\lceil \dfrac{n}{2} \rceil}^{n} \binom{n}{k} \epsilon^k (1-\epsilon)^{n-k}$
+$$Var(\hat{f}_{bag}(x)) = Var (\frac{1}{B} \sum_{b=1}^{B} f_b(x))$$
