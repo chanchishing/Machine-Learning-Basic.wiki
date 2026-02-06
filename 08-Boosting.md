@@ -53,7 +53,7 @@ $~~~~~~~~~$ Therefore, the negative gradient of $L()$ at step $m$ is
 
 $$
 \begin{alignat*}{4}
-&& r_i^{(m)} &= - \left. \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right|_{\hat{y} = \hat{f}_{m-1}(x_i)} && \text{note: $r_i^{(m)$ denotes $r_i$ at iteration $m$ not to the power of $m$}\\
+&& r_i^{(m)} &= - \left. \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right|_{\hat{y} = \hat{f}_{m-1}(x_i)} && \text{note: $r_i^{(m)}$ denotes $r_i$ at iteration $m$ not to the power of $m$}\\
 &&           &= y_i - \hat{f}_{m-1}(x_i) &&\\
 \end{alignat*}
 $$
