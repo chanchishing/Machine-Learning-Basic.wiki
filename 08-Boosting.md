@@ -31,7 +31,7 @@ $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized)
 
   - we train the new learner $h_m(x)$ to approximate the negative gradient
 
-- For the case $L$ is Squared Error
+- For the case $L()$ is Squared Error
 
 $$ L(y, \hat{y}) = (y - \hat{y})^2 $$
 
