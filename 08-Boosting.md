@@ -25,8 +25,11 @@ $~~~~~~~~~L(\dots )$: The loss function we want to minimize (e.g., how far off o
 
 $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized) the sum of loss function $L(\dots )$ for all data points
 
-- Solving $(h_m, \gamma_m)$ directly of the above is is computationally difficult for many loss functions. We cannot easily find the perfect 
-$h$ and $\gamma$ in one step.  To solve this we look at the problem as standard optimization using **Gradient Descent** to minimize $L(\theta)$, we move parmeter  $\theta$ in the  direction of the negative gradient $-\nabla L(\theta)$
+- Solving $(h_m, \gamma_m)$ directly of the above is is computationally difficult for many loss functions.  To solve this we look at the problem as standard optimization using **Gradient Descent** to minimize $L(\theta)$, we move parameter  $\theta$ in the  direction of the negative gradient $-\nabla L(\theta)$ treating $\hat{f}(x)$ is the parameter we want to optimize.
+
+  - we calculate the  gradient of the Loss with respect tothe  current prediction
+
+  - we train the new learner $h_m(x)$ to approximate the negative gradient
 
 
 
