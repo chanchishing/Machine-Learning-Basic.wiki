@@ -43,20 +43,14 @@ $$
 $$
 \begin{alignat*}{4}
 && \frac{\partial}{\partial \hat{y}} L(y, \hat{y}) & = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) && \text{take partial derivative}  \\
+&& &=2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y}) && \text{chain rule}\\
+&& &=-2(y_i - \hat{y}) &&\\
 \end{alignat*}
 $$
 
 
 
-$$ \frac{\partial}{\partial \hat{y}} L(y, \hat{y}) = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) $$
-$$ = 2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y})$$
-$$ = -2(y_i - \hat{y})$$
 
-$$
-\begin{alignat*}{4}
-&& Var\left(\hat{f}_{bag}(x)\right) & = Var \left(\dfrac{1}{B} \sum_{b=1}^{B} f_b(x)\right) && \text{plug in the definition of $\hat{f}_{bag}(x)$} \\
-\end{alignat*}
-$$
 
 
 
