@@ -49,7 +49,7 @@ $$
 \end{alignat*}
 $$
 
-$~~~~~~~~~$ Therefore, the negative gradient of $L()$ at step $m$ is 
+$~~~~~~~~~$ Therefore, the *Negative Gradient* of $L()$ at step $m$ is 
 
 $$
 \begin{alignat*}{4}
