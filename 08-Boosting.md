@@ -44,7 +44,7 @@ $$
 \begin{alignat*}{4}
 && \frac{\partial}{\partial \hat{y}} L(y_i, \hat{y}) & = \frac{\partial}{\partial \hat{y}} \left((y_i - \hat{y})^2 \right) && \text{take partial derivative}  \\
 && &=2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y}) && \text{chain rule}\\
-&& &=-2(y_i - \hat{y}) &&\\
+&& &=-2(y_i - \hat{y}) &&\text{note: $(y_i - \hat{y})$ is residual}\\
 \end{alignat*}
 $$
 
