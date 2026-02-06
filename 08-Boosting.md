@@ -31,21 +31,21 @@ $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized)
 
   - we train the new learner $h_m(x)$ to approximate the negative gradient
 
-- For the case that $L()$ is Squared Error, the loss of a data point $i$ is:
+- For the case that $L()$ is Squared Error, it is convenient to define the loss with a $\dfrac{1} {2}$ factor,  for data point $i$ the loss is:
 
 $$
 \begin{alignat*}{4}
-&& L(y_i, \hat{y}) & = (y_i - \hat{y})^2 && \text{Note: $y_i$ is the truth, it is constant} \\
+&& L(y_i, \hat{y}) & = \dfrac{1}{2}(y_i - \hat{y})^2 && \text{Note: $y_i$ is the truth, it is constant} \\
 \end{alignat*}
 $$
 
 
 $$
 \begin{alignat*}{4}
-&& \frac{\partial}{\partial \hat{y}} L(y_i, \hat{y}) & = \frac{\partial}{\partial \hat{y}} \left((y_i - \hat{y})^2 \right) && \text{take partial derivative}  \\
-&& &=2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y}) && \text{chain rule}\\
-&& &=-2(y_i - \hat{y}) &&\text{note: $(y_i - \hat{y})$ is residual, let's denote it as $r_i$}\\
-&& &=-2r_i &&\\
+&& \frac{\partial}{\partial \hat{y}} L(y_i, \hat{y}) & = \frac{\partial}{\partial \hat{y}} \left(\dfrac{1}{2}(y_i - \hat{y})^2 \right) && \text{take partial derivative}  \\
+&& &=2\cdot \dfrac{1}{2}(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y}) && \text{chain rule}\\
+&& &=-(y_i - \hat{y}) &&\text{note: $(y_i - \hat{y})$ is residual, let's denote it as $r_i$}\\
+&& &=-r_i &&\\
 \end{alignat*}
 $$
 
