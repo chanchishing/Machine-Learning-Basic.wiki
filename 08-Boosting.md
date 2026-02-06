@@ -53,12 +53,12 @@ $~~~~~~~~~$ Therefore, the negative gradient of $L()$ at step $m$ is
 
 $$
 \begin{alignat*}{4}
-&& r_i^{(m)} &= - \left. \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right|_{\hat{y} = \hat{f}_{m-1}(x_i)} && \text{after dropping the constant 2, which does not affect the minima}\\
+&& r_i^{(m)} &= - \left. \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right|_{\hat{y} = \hat{f}_{m-1}(x_i)} && \\
 &&           &= y_i - \hat{f}_{m-1}(x_i) &&\\
 \end{alignat*}
 $$
 
- :
+$~~~~~~~~~$ For other loss function, $r$ is replaced by other "psuedo-residual"
 
 
 
