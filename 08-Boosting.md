@@ -37,10 +37,9 @@ $$ L(y, \hat{y}) = (y - \hat{y})^2 $$
 
 
 
-$$ \frac{\partial L(y, \hat{y})}{\partial \hat{y}} = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) $$
-$$ = (y - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y - \hat{y}) $$
-$$ = (y - \hat{y}) \cdot (-1) $$
-$$ = -(y - \hat{y}) $$
+$$ \frac{\partial}{\partial \hat{y}} L(y, \hat{y}) = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) $$
+$$ = 2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y})$$
+$$ = -2(y_i - \hat{y})$$
 
 
 ### The Negative Gradient as a Residual
