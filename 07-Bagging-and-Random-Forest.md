@@ -78,7 +78,16 @@ Mean Decrease Impurity (MDI) is a method for determining feature importance in t
 
 $$\Delta I(t, j) = n_t I(t) - n_L I(L) - n_R I(R)$$
 
+- $\Delta I(t,j)$: The weighted impurity decrease at node $t$ for feature $j$.
 - $n_{t}$: Number of samples reaching the current node.
 - $I(t)$: Current impurity (e.g., Gini for classification or MSE for regression).
 - $n_{L},n_{R}$: Number of samples sent to the left and right child nodes.
 - $I(L),I(R)$: Impurity of the resulting child nodes. 
+
+**Steps of calculating MDI**
+
+1. **Accumulate**: For a single tree, sum up all $\Delta I(t,j)$ values for every node $t$ where feature $j$ was used for a split.
+
+2. **Average**: In an ensemble (like a Random Forest), calculate the average of these accumulated decreases across all trees.
+
+3. **Normalize**: Scale the final values so they are non-negative and sum to 1, providing a relative ranking of all features
