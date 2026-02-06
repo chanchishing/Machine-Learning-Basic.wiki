@@ -31,6 +31,16 @@ $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized)
 
   - we train the new learner $h_m(x)$ to approximate the negative gradient
 
+- For the case $L$ is Squared Error
+
+$$ L(y, \hat{y}) = (y - \hat{y})^2 $$
+
+
+
+$$ \frac{\partial L(y, \hat{y})}{\partial \hat{y}} = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) $$
+$$ = (y - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y - \hat{y}) $$
+$$ = (y - \hat{y}) \cdot (-1) $$
+$$ = -(y - \hat{y}) $$
 
 
 ### The Negative Gradient as a Residual
