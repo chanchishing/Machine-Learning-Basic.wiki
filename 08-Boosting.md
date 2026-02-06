@@ -49,7 +49,9 @@ $$
 \end{alignat*}
 $$
 
-$~~~~~~~~~$ Therefore, the *Negative Gradient* of $L()$ at step $m$ is 
+<ul><ul>
+Therefore, the <b>Negative Gradient</b> of $L()$ at step $m$ is 
+</ul></ul>
 
 $$
 \begin{alignat*}{4}
@@ -58,7 +60,13 @@ $$
 \end{alignat*}
 $$
 
-$~~~~~~~~~$ For other Loss function, $r$ can be shown replaced by other "psuedo-residual" of the Loss gradient.
+<ul><ul>
+In general For any differentiable Loss Function $L$, the "pseudo-residual" is defined as the negative gradient of the loss with respect to the prediction.
+</ul></ul>
+
+$$ r_i^{(m)} = - \left[ \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right]_{\hat{y} = \hat{f}_{m-1}(x_i)} $$
+
+
 
 
 
