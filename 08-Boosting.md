@@ -61,7 +61,7 @@ $$
 $$
 
 <ul><ul>
-In general For any differentiable Loss Function $L$, the "pseudo-residual" is defined as the negative gradient of the loss with respect to the prediction.
+In general For any differentiable Loss Function $L$, the "pseudo-residual" is defined as the negative gradient of the loss with respect to the prediction.  We are literally "boosting" the model by adding the negative gradient at every step.  
 </ul></ul>
 
 $$ r_i^{(m)} = - \left[ \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right]_{\hat{y} = \hat{f}_{m-1}(x_i)} $$
