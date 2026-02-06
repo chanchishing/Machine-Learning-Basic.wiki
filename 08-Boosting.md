@@ -33,13 +33,31 @@ $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized)
 
 - For the case $L()$ is Squared Error
 
-$$ L(y, \hat{y}) = (y - \hat{y})^2 $$
+$$
+\begin{alignat*}{4}
+&& L(y, \hat{y}) & = (y - \hat{y})^2 && \text{Note: $y$ is the truth, it is constant} \\
+\end{alignat*}
+$$
+
+
+$$
+\begin{alignat*}{4}
+&& \frac{\partial}{\partial \hat{y}} L(y, \hat{y}) & = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) && \text{take partial derivative}  \\
+\end{alignat*}
+$$
 
 
 
 $$ \frac{\partial}{\partial \hat{y}} L(y, \hat{y}) = \frac{\partial}{\partial \hat{y}} \left((y - \hat{y})^2 \right) $$
 $$ = 2(y_i - \hat{y}) \cdot \frac{\partial}{\partial \hat{y}}(y_i - \hat{y})$$
 $$ = -2(y_i - \hat{y})$$
+
+$$
+\begin{alignat*}{4}
+&& Var\left(\hat{f}_{bag}(x)\right) & = Var \left(\dfrac{1}{B} \sum_{b=1}^{B} f_b(x)\right) && \text{plug in the definition of $\hat{f}_{bag}(x)$} \\
+\end{alignat*}
+$$
+
 
 
 ### The Negative Gradient as a Residual
