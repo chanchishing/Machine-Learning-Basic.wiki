@@ -58,7 +58,7 @@ $$
 \end{alignat*}
 $$
 
-$~~~~~~~~~$ For other loss function, $r$ is replaced by other "psuedo-residual"
+$~~~~~~~~~$ For other Loss function, $r$ can be shown replaced by other "psuedo-residual"
 
 
 
