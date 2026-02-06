@@ -1,4 +1,4 @@
-## Boosting
+## Gradient Boosting
 
 - Boosting is an ensemble learning meta-algorithm that converts a set of weak learners into a strong learner.  
 
