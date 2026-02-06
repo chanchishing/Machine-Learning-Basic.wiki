@@ -1,6 +1,6 @@
 ## Boosting - Gradient Boosting as example
 
-- Boosting is an ensemble learning meta-algorithm that converts a set of weak learners into a strong learner.  
+1. Boosting is an ensemble learning meta-algorithm that converts a set of weak learners into a strong learner.  
 
   The final model $\^{f}_{M}(x)$ is (**additive**) a weighted sum of $M$ simple learners.
 
@@ -12,7 +12,7 @@ $~~~~~~~~~\gamma _{m}$: The weight or "step size" assigned to that specific lear
 
 $~~~~~~~~~M$: The total number of iterations or models in the ensemble. 
 
-- Unlike some models that solve for all parameters at once, Boosting is "stagewise." It finds the best next step without changing what was already built. 
+2. Unlike some models that solve for all parameters at once, Boosting is "stagewise." It finds the best next step without changing what was already built. 
 
 $$(h_m, \gamma_m) = \underset{h \in \mathcal{H}, \gamma \in \mathbb{R}}{\text{argmin}}~\sum\limits_{i=1}^n L(y_i,~\hat{f}_{m-1}(x_i) + \gamma ~h(x_i))$$
 
@@ -25,13 +25,12 @@ $~~~~~~~~~L(\dots )$: The loss function we want to minimize (e.g., how far off o
 
 $~~~~~~~~~h_m, \gamma_m$: the solution of $m$-th step that optimized (minimized) the sum of loss function $L(\dots )$ for all data points
 
-- Solving $(h_m, \gamma_m)$ directly of the above is is computationally difficult for many loss functions.  To solve this we look at the problem as standard optimization using **Gradient Descent** to minimize $L(\theta)$, we move parameter  $\theta$ in the  direction of the negative gradient $-\nabla L(\theta)$ treating $\hat{f}(x)$ is the parameter we want to optimize.
+3. Solving $(h_m, \gamma_m)$ directly of the above is is computationally difficult for many loss functions.  To solve this we look at the problem as standard optimization using **Gradient Descent** to minimize $L(\theta)$, we move parameter  $\theta$ in the  direction of the negative gradient $-\nabla L(\theta)$ treating $\hat{f}(x)$ is the parameter we want to optimize.
 
-  - we calculate the  gradient of the Loss with respect tothe  current prediction
 
-  - we train the new learner $h_m(x)$ to approximate the negative gradient
-
-- For the case that $L()$ is Squared Error, it is convenient to define the loss with a $\dfrac{1} {2}$ factor,  for data point $i$ the loss is:
+<ul><ul>
+For the case that $L()$ is Squared Error, it is convenient to define the loss with a $\dfrac{1} {2}$ factor,  for data point $i$ the loss is:
+</ul></ul>
 
 $$
 \begin{alignat*}{4}
@@ -66,7 +65,26 @@ In general For any differentiable Loss Function $L$, the "pseudo-residual" is de
 
 $$ r_i^{(m)} = - \left[ \frac{\partial L(y_i, \hat{y})}{\partial \hat{y}} \right]_{\hat{y} = \hat{f}_{m-1}(x_i)} $$
 
+4. After getting $r_i^{(m)}$ of the $m$-th step, we solve for the learner, $h_m$, and weight, $\gamma_m$, as follow:
 
+<ul><ul>
+We fit a regression model (e.g., a tree) to the residuals. We want $h_m(x)$ to approximate the direction of the gradient.
+</ul></ul>
+
+$$
+\begin{alignat*}{4}
+&& h_m &= \underset{h \in \mathcal{H}}{\text{argmin}} \sum_{i=1}^{n} (r_i^{(m)} - h(x_i))^2 && \\
+&&     &= \underset{h \in \mathcal{H}}{\text{argmin}} \sum_{i=1}^{n} (\hat{f}_{m-1}(x_i) - h(x_i))^2 && \text{plug in $r_i^{(m)}$ for Squared Error Loss}\\
+\end{alignat*}
+$$
+
+
+<ul><ul>
+Now that the direction $h_m$ is fixed, we find $\gamma_m$ by plugging in $h_m$ to minimize the *original* loss function in 2. above:
+</ul></ul>
+
+
+$$ \gamma_m = \underset{\gamma}{\text{argmin}} \sum_{i=1}^{n} L\left(y_i, \hat{f}_{m-1}(x_i) + \gamma h_m(x_i)\right) $$
 
 
 
