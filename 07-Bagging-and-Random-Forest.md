@@ -91,3 +91,5 @@ $$\Delta I(t, j) = n_t I(t) - n_L I(L) - n_R I(R)$$
 2. **Average**: In an ensemble (like a Random Forest), calculate the average of these accumulated decreases across all trees.
 
 3. **Normalize**: Scale the final values so they are non-negative and sum to 1, providing a relative ranking of all features
+
+In general, a larger MDI represents a greater total reduction in impurity across the ensemble, it indicates the feature is more important.  [Note: If a model overfits (e.g. features with many unique values are included), MDI will overestimates the importance of these features]
