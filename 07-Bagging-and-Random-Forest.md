@@ -93,3 +93,10 @@ $$\Delta I(t, j) = n_t I(t) - n_L I(L) - n_R I(R)$$
 3. **Normalize**: Scale the final values so they are non-negative and sum to 1, providing a relative ranking of all features
 
 In general, a larger MDI represents a greater total reduction in impurity across the ensemble, it indicates the feature is more important.  [Note: If a model overfits (e.g. features with many unique values are included), MDI will overestimates the importance of these features]
+
+### Stochastic Gradient Boosting (SGB)
+**The Foundation (Gradient Boosting)**: The base of SGB remains a sequential process where each new tree is built to correct the errors (residuals) of the previous ones.
+
+**The "Bagging" Element (Row Subsampling)**: Similar to bagging, SGB selects a random subset of rows for each iteration. (Note: Some SGB implementation provide option to sample with or without replacement)
+
+**"Random Forest" Element (Column Subsampling)**: To further reduce correlation between bagging sample, SGB can also select a random subset of features (columns) for each tree or even each split.
