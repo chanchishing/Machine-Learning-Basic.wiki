@@ -104,4 +104,8 @@ Partial Dependence Plots (PDP) are a global method used to understand the relati
 
 $$PDP_S(x_s)=E_{X_c}\left[\hat{f}(x_S,X_C)\right]$$
 
-In the PDP plot, we hold $X_C$ the same and see how the exptation $E_{X_C}$ change for different value of $x_S$ for the trained predictor
+In the PDP plot, we hold $X_C$ the same and see how the expectation $E_{X_C}$ change for different value of $x_S$ for the trained predictor
+
+
+### ICE (Individual Conditional Expectation)
+
