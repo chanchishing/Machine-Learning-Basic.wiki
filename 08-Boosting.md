@@ -100,7 +100,8 @@ $$ \gamma_m = \underset{\gamma}{\text{argmin}} \sum_{i=1}^{n} L\left(y_i, \hat{f
 
 ### Partial Dependence Plot (PDP)
 
-Access the marginal effect of a (set of) feature on predictions by averaging over features.  For a trained predictor $\hat{f}$ and feature subset $S$ with complement feature subset of $C$. PDP of $S$ is defined as:
+Partial Dependence Plots (PDP) are a global method used to understand the relationship between a set of target features and the predicted outcome by access the marginal effect of a (set of) feature on predictions by averaging over features.  PDP can be applied on different type of ML models.  For a **trained predictor** $\hat{f}$ and feature subset $S$ with complement feature subset of $C$. PDP of $S$ is defined as:
 
 $$PDP_S(x_s)=E_{X_c}(\hat{f}(x_S,X_C)$$
 
+In the PDP plot, we hold $X_C$ the same and see how $E_(X_C}$ change for different value of $x_S$ for the trained predictor
