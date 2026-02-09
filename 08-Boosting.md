@@ -88,7 +88,7 @@ $$ \gamma_m = \underset{\gamma}{\text{argmin}} \sum_{i=1}^{n} L\left(y_i, \hat{f
 
 
 
-### Stochastic Gradient Boosting (SGB)
+## Stochastic Gradient Boosting (SGB)
 **The Foundation (Gradient Boosting)**: The base of SGB remains a sequential process where each new tree is built to correct the errors (residuals) of the previous ones.
 
 **The "Bagging" Element (Row Subsampling)**: Similar to bagging, SGB selects a random subset of rows for each iteration. (Note: Some SGB implementation provide option to sample with or without replacement)
