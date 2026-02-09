@@ -95,3 +95,12 @@ $$ \gamma_m = \underset{\gamma}{\text{argmin}} \sum_{i=1}^{n} L\left(y_i, \hat{f
 
 **"Random Forest" Element (Column Subsampling)**: To further reduce correlation between bagging sample, SGB can also select a random subset of features (columns) for each tree or even each split.
 
+
+## Interpreting Ensemble Models
+
+### Partial Dependence Plot (PDP)
+
+Access the marginal effect of a (set of) feature on predictions by averaging over features.  For a trained predictor $\hat{f}$ and feature subset $S$ with complement feature subset of $C$. PDP of $S$ is defined as:
+
+$$PDP_S(x_s)=E_{X_c}(\hat{f}(x_S,X_C)$$
+
