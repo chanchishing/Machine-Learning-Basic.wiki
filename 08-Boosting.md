@@ -107,5 +107,10 @@ $$PDP_S(x_s)=E_{X_c}\left[\hat{f}(x_S,X_C)\right]$$
 In the PDP plot, we hold $X_C$ the same and see how the expectation $E_{X_C}$ change for different value of $x_S$ for the trained predictor
 
 
-### ICE (Individual Conditional Expectation)
+### Individual Conditional Expectation (ICE)
 
+Individual Conditional Expectation (ICE) shows the effect of $x_s$ for a single instance while holding other feature fixed at that  instance's values
+
+$$ICE_i(x_s)=\hat{f}(x_S,X_{iC})$$
+
+**Interpretation**:If all ICE are nearly parallel, it suggest a stable (global) PDP; if ICE are crossing or widely  varying slopes, it indicates there is interactions/heterogeneity.
