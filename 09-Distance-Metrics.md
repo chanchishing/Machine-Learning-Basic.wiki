@@ -23,3 +23,25 @@ $$\text{Similarity} = \dfrac{x \cdot y} {\left\lVert x \right\rVert \left\lVert 
 - For case where scale varies but direction matters
 - Convert to distance $d=1-similarity$
 - Range: $-1$ (opposite) to $+1$ (identical direction)
+
+## Correlation Distance
+
+$$d_{corr}(x,y) = 1-corr(x,y) $$
+
+where
+
+$$corr(x,y) = \dfrac {cov(x,y)}{\sigma_x \sigma_y}$$
+
+- Capture shape similarity
+- Range: 0 (perfect correlation) to 2 (if $corr(x,y)=-1$), perfect anti-correlations)
+- Invariant to scale and shift
+- When pattern matters more than absolute values
+- Gene expression profiles
+- Time series analysis
+
+## Importance of Standardization on distance-based metrics
+
+- Large-scale feature dominate distance calculation, therefore feature standardization is required
+
+$$z_j = \dfrac {x_j-\mu_j}{\sigma_j}$$
+
