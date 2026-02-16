@@ -82,6 +82,36 @@ $$d_{ijk} =
 #### 3. Ordinal
 Features like "Low, Medium, High" are first converted to ranks ($1, 2, 3...$), and then treated as **Numerical** data using the range normalization formula.
 
+## Mahalanobis Distance
+
+Mahalanobis Distance is a measure of the distance between a point and a distribution.  Unlike Euclidean distance, which treats all directions equally, Mahalanobis distance accounts for the **correlations** between variables and is **scale-invariant**.
+
+It is widely preferred for **high-dimensional data** and **outlier detection** because it effectively measures how many standard deviations a point is away from the mean of a multivariate distribution.
+
+The Mahalanobis distance of a multivariate vector $\mathbf{x}$ from a group of values with mean $\mathbf{\mu}$ and covariance matrix $S$ is defined as:
+
+$$d_M(\mathbf{x}, \mathbf{\mu}) = \sqrt{(\mathbf{x} - \mathbf{\mu})^T S^{-1} (\mathbf{x} - \mathbf{\mu})}$$
+
+To calculate the distance between two points $\mathbf{x}$ and $\mathbf{y}$:
+
+$$d_M(\mathbf{x}, \mathbf{y}) = \sqrt{(\mathbf{x} - \mathbf{y})^T S^{-1} (\mathbf{x} - \mathbf{y})}$$
+
+Where:
+*   $\mathbf{x}, \mathbf{y}$: Vectors in multivariate space.
+*   $S$: The **Covariance Matrix**, which captures how features vary together.
+*   $S^{-1}$: The inverse of the covariance matrix (used to "whiten" or decorrelate the data).
+
+- **Robustness in High Dimensions:** Mahalanobis Distance remains effective even when features have different variances or are linearly dependent.
+- **Outlier Detection:** Mahalanobis Distance is the standard metric for identifying multivariate outliers (points that look normal in 1D but are anomalies in multi-D).
+- **Limitation:** Mahalanobis Distance requires the number of samples to be greater than the number of dimensions to ensure the covariance matrix $S$ is non-singular (invertible).
+
+
+### Why use Mahalanobis over Euclidean?
+
+1.  **Handles Correlation:** Euclidean distance assumes features are independent (orthogonal). If two features are highly correlated (e.g., Height and Weight), Euclidean distance double-counts their impact. Mahalanobis distance removes this redundancy.
+2.  **Scale Invariance:** Euclidean distance is sensitive to units (e.g., meters vs. kilometers). Mahalanobis distance automatically scales the data based on its variance, eliminating the need for manual normalization like Min-Max scaling.
+3.  **Shape of Distribution:** While Euclidean distance assumes a spherical distribution, Mahalanobis distance accounts for an **ellipsoidal** distribution of data points.
+
 
 
 
