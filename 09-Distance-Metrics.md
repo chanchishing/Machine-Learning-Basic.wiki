@@ -45,3 +45,44 @@ $$corr(x,y) = \dfrac {cov(x,y)}{\sigma_x \sigma_y}$$
 
 $$z_j = \dfrac {x_j-\mu_j}{\sigma_j}$$
 
+## Gower Distance
+
+The Gower Distance between two observations $i$ and $j$ is calculated as the weighted average of the distances across all $k$ features:
+
+$$G(i, j) = \frac{\sum_{k=1}^{p} w_{ijk} d_{ijk}}{\sum_{k=1}^{p} w_{ijk}}$$
+
+Where:
+*   $p$: Total number of features.
+*   $d_{ijk}$: The specific distance between $i$ and $j$ for the $k$-th feature.
+*   $w_{ijk}$: The weight of the $k$-th feature. Typically $w_{ijk}=1$, but it becomes $0$ if the value is missing in either $i$ or $j$.
+
+- Gower Distance is a metric designed to calculate the distance between entities with **mixed data types** (Numerical, Categorical, and Ordinal) within the same dataset.
+
+- If a feature is missing ($NA$) for a pair, Gower Distance simply excludes that feature from both the numerator and denominator ($w_{ijk}=0$), preventing the calculation from failing.
+
+
+### Calculation of $d_{ijk}$ by Data Type
+
+Gower Distance applies different logic based on the feature type:
+
+#### 1. Quantitative (Numerical)
+The distance is the absolute difference divided by the total range of that feature in the dataset:
+$$d_{ijk} = \frac{|x_{ik} - x_{jk}|}{R_k}$$
+*   $R_k$: The range (max - min) of feature $k$. This ensures the value is normalized between 0 and 1.
+
+#### 2. Qualitative (Categorical/Nominal)
+The distance is binary (All-or-Nothing):
+
+$$d_{ijk} = 
+\begin{cases} 
+0, & \text{if } x_{ik} = x_{jk} \\
+1, & \text{if } x_{ik} \neq x_{jk} 
+\end{cases}$$
+
+#### 3. Ordinal
+Features like "Low, Medium, High" are first converted to ranks ($1, 2, 3...$), and then treated as **Numerical** data using the range normalization formula.
+
+
+
+
+
