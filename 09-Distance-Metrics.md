@@ -1,4 +1,4 @@
-## Manhattan Distance (LR Norm)
+## Manhattan Distance (L1 Norm)
 
 - Sum of absolute difference like navigating city blocks
 - Less sensitive to outliners, less computationally power needed (no squaring)
