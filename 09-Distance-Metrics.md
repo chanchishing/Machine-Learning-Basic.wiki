@@ -39,11 +39,43 @@ $$corr(x,y) = \dfrac {cov(x,y)}{\sigma_x \sigma_y}$$
 - Gene expression profiles
 - Time series analysis
 
-## Importance of Standardization on distance-based metrics
+## Hamming Distance
 
-- Large-scale feature dominate distance calculation, therefore feature standardization is required
+Hamming Distance is a metric used to measure the difference between two strings of **equal length**. It counts the number of positions at which the corresponding symbols (characters or bits) are different.
 
-$$z_j = \dfrac {x_j-\mu_j}{\sigma_j}$$
+Unlike distance metrics for continuous data (like Euclidean), Hamming distance is specifically designed for **Categorical** or **Boolean** data.
+
+### Mathematical Definition
+
+For two strings $s_1$ and $s_2$ of equal length $n$, the Hamming distance $d_H$ is defined as:
+
+$$d_H(s_1, s_2) = \sum_{i=1}^{n} [s_{1,i} \neq s_{2,i}]$$
+
+Where:
+*   $[s_{1,i} \neq s_{2,i}]$ is an indicator function that equals **1** if the characters at position $i$ are different, and **0** if they are the same.
+
+- **Equal Length Requirement:** It is only defined for two strings or vectors of the same dimension.
+- **Categorical Similarity:** Ideal for features like "Blood Type," "Color," or "City" where values are discrete and have no inherent order.
+- **Error Correction:** Widely used in telecommunications and computer science to detect and correct errors in data transmission (e.g., parity bits).
+
+
+### Example Walkthrough
+
+Consider two binary strings:
+*   $s_1$: `1101101`
+*   $s_2$: `1001001`
+
+**Step-by-step Comparison:**
+1.  Pos 1: `1` vs `1` (Same) → 0
+2.  Pos 2: `1` vs `0` (Different) → **1**
+3.  Pos 3: `0` vs `0` (Same) → 0
+4.  Pos 4: `1` vs `1` (Same) → 0
+5.  Pos 5: `1` vs `0` (Different) → **1**
+6.  Pos 6: `0` vs `0` (Same) → 0
+7.  Pos 7: `1` vs `1` (Same) → 0
+
+**Total Hamming Distance:** $1 + 1 = 2$. (There are 2 bit-flips required to transform $s_1$ into $s_2$).
+
 
 ## Gower Distance
 
@@ -114,5 +146,10 @@ Where:
 
 
 
+## Importance of Standardization on distance-based metrics
+
+- Large-scale feature dominate distance calculation, therefore feature standardization is required
+
+$$z_j = \dfrac {x_j-\mu_j}{\sigma_j}$$
 
 
