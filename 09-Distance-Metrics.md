@@ -14,7 +14,7 @@ $$d_{Euclidean}(x,y) = \sqrt{\sum_{j=1}^p (x_j-y_j)^2}=\left\lVert x-y\right\rVe
 
 ## Cosine Similarity
 
-$$\text{Similarity} = \dfrac{x \cdot y} {\left\lVert x \right\rVert \left\lVert y\right\rVert}=\dfrac {\sum x_y y_j}{\sqrt
+$$\text{Similarity} = \dfrac{x \cdot y} {\left\lVert x \right\rVert \left\lVert y\right\rVert}=\dfrac {\sum x_j y_j}{\sqrt
 {\sum x_j^2}\sqrt{\sum y_j^2}} $$
 
 
