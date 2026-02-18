@@ -40,56 +40,6 @@ PCA's Goal: Keep the directions with the highest Variance and throw away the res
 
 Truncated SVD's Goal: Keep the components with the largest Singular Values and throw away the rest.
 
-Mathematically, they are the same thing because:
-
-$$ \text{Variance} \propto (\text{Singular Value})^2 $$
-
-(Specifically, Variance 
-λ
-=
-σ
-2
-n
-−
-1
-λ= 
-n−1
-σ 
-2
- 
-​
- ).
-
-So, selecting the top $k$ singular values (SVD) is mathematically identical to selecting the top $k$ variance components (PCA).
-
-
-If you have two vectors of data $a$ and $b$ (representing two features like "Height" and "Weight"), the statistical formula for their covariance is:
-
-$$ \text{Cov}(a, b) = \frac{\sum_{i=1}^{n} (a_i - \bar{a})(b_i - \bar{b})}{n - 1} $$
-
-If the data is centered, then the means $\bar{a}$ and $\bar{b}$ are 0. The formula simplifies to:
-
-$$ \text{Cov}(a, b) = \frac{\sum_{i=1}^{n} a_i b_i}{n - 1} $$
-
-The numerator (
-∑
-a
-i
-b
-i
-∑a 
-i
-​
- b 
-i
-​
- ) is simply the Dot Product of vector 
-a
-a and vector 
-b
-b.
-
-
 ***
 # Proof: Deriving the Covariance Matrix from $X^TX$
 
