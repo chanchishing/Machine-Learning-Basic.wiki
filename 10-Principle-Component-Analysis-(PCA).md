@@ -94,61 +94,13 @@ $$
 && X^TX &= (U\Sigma V^T)^TU\Sigma V^T && \text{multiple both side by $X^T$}\\
 && X^TX &= V \Sigma^T U^T U\Sigma V^T && \\
 && X^TX &= V \Sigma^T \Sigma V^T && U^TU=I~\because U \text{ is orthonormal}\\
+&& \dfrac{1}{n-1}X^TX &= V \dfrac{\Sigma^T \Sigma}{n-1} V^T &&\text{multiply sclar $\dfrac{1}{n-1}$ to both side}\\
+&& Q&= V \left(\dfrac{\Sigma^T \Sigma}{n-1}\right) V^T &&\\
 \end{alignat*}
 $$
 
 
 
-# Proof: Connection between SVD and Covariance Matrix
-
-This derivation demonstrates the mathematical link between **Singular Value Decomposition (SVD)** and **Principal Component Analysis (PCA)**. Specifically, it proves why the Singular Values ($\sigma$) are related to the Eigenvalues/Variances ($\lambda$).
-
-### Assumptions and Definitions
-
-1.  Let $X$ be an $n \times p$ data matrix ($n$ samples, $p$ features).
-2.  **Crucial:** $X$ is **mean-centered** (the mean of every column is 0).
-3.  **Covariance Matrix ($C$):**
-
-$$ C = \frac{1}{n-1} X^T X $$
-
-4.  **SVD of $X$:**
-
-$$ X = U \Sigma V^T $$
-
-  *   $U$: $n \times n$ (Orthogonal)
-  *   $\Sigma$: $n \times p$ (Diagonal matrix of Singular Values $\sigma$)
-  *   $V^T$: $p \times p$ (Orthogonal)
-
----
-
-### The Step-by-Step Proof
-
-**Step 1: Substitute SVD into the Covariance Formula**
-Replace $X$ with its SVD components ($U \Sigma V^T$):
-
-$$ C = \frac{1}{n-1} (U \Sigma V^T)^T (U \Sigma V^T) $$
-
-**Step 2: Apply the Transpose Property**
-Recall the linear algebra rule for transposing products: $(ABC)^T = C^T B^T A^T$.
-
-$$ C = \frac{1}{n-1} (V \Sigma^T U^T) (U \Sigma V^T) $$
-
-**Step 3: Group the terms**
-We can group the inner matrices. Notice that $U$ and $U^T$ are next to each other.
-
-$$ C = \frac{1}{n-1} V \Sigma^T \underbrace{(U^T U)}_{=I} \Sigma V^T $$
-
-**Step 4: Simplify using Orthogonality**
-Since $U$ is an orthogonal matrix, $U^T U = I$ (Identity Matrix). The identity matrix vanishes in multiplication.
-
-$$ C = \frac{1}{n-1} V (\Sigma^T \Sigma) V^T $$
-
-**Step 5: Rearrange to match Eigendecomposition**
-We can move the scalar $\frac{1}{n-1}$ inside the parentheses associated with $\Sigma$.
-
-$$ C = V \left( \frac{\Sigma^T \Sigma}{n-1} \right) V^T $$
-
----
 
 ### Comparison and Conclusion
 
