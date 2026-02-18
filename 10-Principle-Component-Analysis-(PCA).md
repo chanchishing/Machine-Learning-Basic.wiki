@@ -40,11 +40,11 @@ PCA's Goal: Keep the directions with the highest Variance and throw away the res
 
 Truncated SVD's Goal: Keep the components with the largest Singular Values and throw away the rest.
 
-#### Covariance Matrix is related to the term $X^TX$
+#### - Covariance Matrix is related to the term $X^TX$ (for a mean centered $X$)
 
-The below shows for  a **mean-centered** dataset $X$, the sample covariance matrix is calculated as $\frac{1}{n-1}X^TX$.  
+The below shows that for a **mean-centered** dataset $X$, the sample covariance matrix is $\frac{1}{n-1}X^TX$.  
 
-For an element in $X$, $x_{ij}$ represent the value of the $j$-th feature (column) for the $i$-th sample (row).
+For an element $x_{ij}$ in $X$, it represent the value of the $j$-th feature (column) for the $i$-th sample (row).
 
 Since the data is **Centered**, which means the mean of every column is 0 ($\bar{x}_j = 0$ for all $j$).
 
@@ -64,51 +64,23 @@ $$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} - \bar{x}_j)(x_{ik} - \bar{x}_k
 
 Since the data is **centered**, we know that $\bar{x}_j = 0$ and $\bar{x}_k = 0$. The formula simplifies to:
 
-$$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} \cdot x_{ik}) $$
+$$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} \cdot x_{ik}) \cdot\cdot\cdot\cdot\cdot\cdot \\{1\\}$$
 
-**Key Insight:** The term $\sum_{i=1}^{n} x_{ij} x_{ik}$ is simply the **Dot Product** of column $j$ and column $k$.
+Also note the term $\sum_{i=1}^{n} x_{ij} x_{ik}$ is actually the **Dot Product** of column $j$ and column $k$.
 
----
+Since the dot product of each column in $X$ is actually $X^TX$
 
-### 3. The Matrix Multiplication Approach ($X^TX$)
+We can break down the multiplication of $X^TX$ as we multiply row $j$ of $X^T$ by column $k$ of $X$ and sum them up.  The dot product of $j$-th and $k$-th column vector of length $n$ is:
 
-Now, let's look at the linear algebra operation $X^TX$.
+$$ (X^TX)_{jk} = \sum_{i=1}^{n} x_{ij} x_{ik} \cdot\cdot\cdot\cdot\cdot\cdot \\{2\\}$$
 
-**The Transpose ($X^T$):**
-The rows of $X^T$ are the columns of $X$. Let's denote the $j$-th column of $X$ as a vector $\mathbf{c}_j$.
-
-$$
-X = \begin{bmatrix} | & | & & | \\ \mathbf{c}_1 & \mathbf{c}_2 & \dots & \mathbf{c}_p \\ | & | & & | \end{bmatrix}
-\quad \implies \quad
-X^T = \begin{bmatrix} - \mathbf{c}_1^T - \\ - \mathbf{c}_2^T - \\ \vdots \\ - \mathbf{c}_p^T - \end{bmatrix}
-$$
-
-**The Product ($X^TX$):**
-When we multiply row $j$ of $X^T$ by column $k$ of $X$, we calculate the element at position $(j, k)$ in the resulting matrix.
-
-$$ (X^TX)_{jk} = (\text{Row } j \text{ of } X^T) \cdot (\text{Column } k \text{ of } X) $$
-$$ (X^TX)_{jk} = \mathbf{c}_j^T \cdot \mathbf{c}_k $$
-
-Written as a summation, the dot product of two column vectors of length $n$ is:
-
-$$ (X^TX)_{jk} = \sum_{i=1}^{n} x_{ij} x_{ik} $$
-
----
-
-### 4. Conclusion
-
-Compare the results from Step 2 and Step 3.
-
-1.  **From Statistics:** The numerator of the covariance is $\sum_{i=1}^{n} x_{ij} x_{ik}$.
-2.  **From Linear Algebra:** The element $(j,k)$ of matrix $X^TX$ is $\sum_{i=1}^{n} x_{ij} x_{ik}$.
-
-Therefore, to get the full covariance matrix ($Q$), we simply multiply the matrix $X^TX$ by the scaling factor $\frac{1}{n-1}$:
+To get the full covariance matrix ($Q$), we combine{1} and {2} by multiply the matrix $X^TX$ by the scaling factor $\frac{1}{n-1}$:
 
 $$ Q = \frac{1}{n-1} X^T X $$
 
-This matrix $Q$ is now the Covariance Matrix, where:
-*   The diagonal elements $(j,j)$ are the **Variances** of feature $j$.
-*   The off-diagonal elements $(j,k)$ are the **Covariances** between feature $j$ and feature $k$.
+This matrix $Q$ is now the Covariance Matrix of the **mean centered** matrix $X$, where:
+- The diagonal elements $(j,j)$ are the **Variances** of feature $j$.
+- The off-diagonal elements $(j,k)$ are the **Covariances** between feature $j$ and feature $k$.
 
 ***
 
@@ -185,6 +157,4 @@ $$ \lambda_i = \frac{\sigma_i^2}{n-1} $$
 
 **Interpretation:**
 The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
-
-
 
