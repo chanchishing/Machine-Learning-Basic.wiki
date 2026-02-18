@@ -84,6 +84,14 @@ This matrix $Q$ is now the Covariance Matrix of the **mean centered** matrix $X$
 
 ***
 
+#### - Connecting PCA and SVD
+
+Having learn $X^TX$ is the covariance matrix of a mean-centered matrix $X$. We can now connect the concept of PCA and SVD. Let $X$ be a mean-centered matrix and we apply SVD on it.
+
+
+
+
+
 # Proof: Connection between SVD and Covariance Matrix
 
 This derivation demonstrates the mathematical link between **Singular Value Decomposition (SVD)** and **Principal Component Analysis (PCA)**. Specifically, it proves why the Singular Values ($\sigma$) are related to the Eigenvalues/Variances ($\lambda$).
