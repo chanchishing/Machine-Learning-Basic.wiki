@@ -1,4 +1,4 @@
-## Singular Value Decomposition
+## Singular Value Decomposition and PCA
 
 PCA make use of Singular Value Decomposition (SVD) to preserve information in a data set by transforming data along the major "Principal Axes"  so as reduce the no. of features.
 
@@ -25,3 +25,11 @@ To understand SVD intuitively, SVD as a machine that transforms a vector in spac
 - Stretch: The matrix $\Sigma$ stretches (or shrinks) the vector along those axes. The amount of stretching is determined by the singular values.
 
 - Rotate again: The matrix $U$ rotates the vector again to its final position.
+
+***The Power of "Truncated SVD"***
+
+Because the singular values in $\Sigma$ are sorted from largest to smallest, the first few values contain the most information about the matrix. The small values at the bottom usually represent noise.
+ 
+We can keep the top $k$ singular values and throw away the rest. This creates a "low-rank approximation" of the original matrix.
+
+Result: We have a smaller matrix (n x k) where k<p that requires less memory but still retains 95-99% of the important structure of the original data.
