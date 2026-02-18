@@ -88,7 +88,14 @@ This matrix $Q$ is now the Covariance Matrix of the **mean centered** matrix $X$
 
 Having learn $X^TX$ is the covariance matrix of a mean-centered matrix $X$. We can now connect the concept of PCA and SVD. Let $X$ be a mean-centered matrix and we apply SVD on it.
 
-
+$$
+\begin{alignat*}{4}
+&& X &= U\Sigma V^T && \\
+&& X^TX &= (U\Sigma V^T)^TU\Sigma V^T && \text{multiple both side by $X^T$}\\
+&& X^TX &= V \Sigma^T U^T U\Sigma V^T && \\
+&& X^TX &= V \Sigma^T \Sigma V^T && U^TU=I~\because U \text{ is orthonormal}\\
+\end{alignat*}
+$$
 
 
 
