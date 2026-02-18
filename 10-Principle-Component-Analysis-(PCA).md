@@ -63,3 +63,102 @@ n−1
 So, selecting the top $k$ singular values (SVD) is mathematically identical to selecting the top $k$ variance components (PCA).
 
 
+If you have two vectors of data $a$ and $b$ (representing two features like "Height" and "Weight"), the statistical formula for their covariance is:
+
+$$ \text{Cov}(a, b) = \frac{\sum_{i=1}^{n} (a_i - \bar{a})(b_i - \bar{b})}{n - 1} $$
+
+If the data is centered, then the means $\bar{a}$ and $\bar{b}$ are 0. The formula simplifies to:
+
+$$ \text{Cov}(a, b) = \frac{\sum_{i=1}^{n} a_i b_i}{n - 1} $$
+
+The numerator (
+∑
+a
+i
+b
+i
+∑a 
+i
+​
+ b 
+i
+​
+ ) is simply the Dot Product of vector 
+a
+a and vector 
+b
+b.
+
+
+
+***
+
+# Proof: Connection between SVD and Covariance Matrix
+
+This derivation demonstrates the mathematical link between **Singular Value Decomposition (SVD)** and **Principal Component Analysis (PCA)**. Specifically, it proves why the Singular Values ($\sigma$) are related to the Eigenvalues/Variances ($\lambda$).
+
+### Assumptions and Definitions
+
+1.  Let $X$ be an $n \times p$ data matrix ($n$ samples, $p$ features).
+2.  **Crucial:** $X$ is **mean-centered** (the mean of every column is 0).
+3.  **Covariance Matrix ($C$):**
+    $$ C = \frac{1}{n-1} X^T X $$
+4.  **SVD of $X$:**
+    $$ X = U \Sigma V^T $$
+    *   $U$: $n \times n$ (Orthogonal)
+    *   $\Sigma$: $n \times p$ (Diagonal matrix of Singular Values $\sigma$)
+    *   $V^T$: $p \times p$ (Orthogonal)
+
+---
+
+### The Step-by-Step Proof
+
+**Step 1: Substitute SVD into the Covariance Formula**
+Replace $X$ with its SVD components ($U \Sigma V^T$):
+
+$$ C = \frac{1}{n-1} (U \Sigma V^T)^T (U \Sigma V^T) $$
+
+**Step 2: Apply the Transpose Property**
+Recall the linear algebra rule for transposing products: $(ABC)^T = C^T B^T A^T$.
+
+$$ C = \frac{1}{n-1} (V \Sigma^T U^T) (U \Sigma V^T) $$
+
+**Step 3: Group the terms**
+We can group the inner matrices. Notice that $U$ and $U^T$ are next to each other.
+
+$$ C = \frac{1}{n-1} V \Sigma^T \underbrace{(U^T U)}_{=I} \Sigma V^T $$
+
+**Step 4: Simplify using Orthogonality**
+Since $U$ is an orthogonal matrix, $U^T U = I$ (Identity Matrix). The identity matrix vanishes in multiplication.
+
+$$ C = \frac{1}{n-1} V (\Sigma^T \Sigma) V^T $$
+
+**Step 5: Rearrange to match Eigendecomposition**
+We can move the scalar $\frac{1}{n-1}$ inside the parentheses associated with $\Sigma$.
+
+$$ C = V \left( \frac{\Sigma^T \Sigma}{n-1} \right) V^T $$
+
+---
+
+### Comparison and Conclusion
+
+The standard **Spectral Decomposition (Eigendecomposition)** of a covariance matrix is defined as:
+
+$$ C = Q \Lambda Q^T $$
+
+*   $Q$: Matrix of Eigenvectors
+*   $\Lambda$: Diagonal matrix of Eigenvalues ($\lambda$)
+
+By comparing our derived equation ($C = V \left( \frac{\Sigma^T \Sigma}{n-1} \right) V^T$) with the standard definition ($C = Q \Lambda Q^T$), we can conclude two things:
+
+1.  ** The Eigenvectors ($Q$) are the Right Singular Vectors ($V$).**
+2.  **The Eigenvalues ($\Lambda$) are related to the Singular Values ($\Sigma$) by the following formula:**
+
+$$ \Lambda = \frac{\Sigma^2}{n-1} $$
+
+Or, for each individual component $i$:
+
+$$ \lambda_i = \frac{\sigma_i^2}{n-1} $$
+
+**Interpretation:**
+The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
