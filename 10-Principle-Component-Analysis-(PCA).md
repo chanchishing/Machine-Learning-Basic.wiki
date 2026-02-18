@@ -40,17 +40,13 @@ PCA's Goal: Keep the directions with the highest Variance and throw away the res
 
 Truncated SVD's Goal: Keep the components with the largest Singular Values and throw away the rest.
 
-***
-# Proof: Deriving the Covariance Matrix from $X^TX$
+#### Covariance Matrix is related to the term $X^TX$
 
-This proof demonstrates why the sample covariance matrix for a **mean-centered** dataset $X$ is calculated as $\frac{1}{n-1}X^TX$.
+The below shows for  a **mean-centered** dataset $X$, the sample covariance matrix is calculated as $\frac{1}{n-1}X^TX$.  
 
-### 1. Definitions and Setup
+For an element in $X$, $x_{ij}$ represent the value of the $j$-th feature (column) for the $i$-th sample (row).
 
-Let $X$ be a data matrix with dimensions $n \times p$:
-*   $n$: Number of samples (rows).
-*   $p$: Number of features (columns).
-*   $x_{ij}$: The value of the $j$-th feature for the $i$-th sample.
+Since the data is **Centered**, which means the mean of every column is 0 ($\bar{x}_j = 0$ for all $j$).
 
 $$
 X = \begin{bmatrix}
@@ -61,14 +57,8 @@ x_{n1} & x_{n2} & \dots & x_{np}
 \end{bmatrix}
 $$
 
-**Assumption:** The data is **Centered**.
-This means the mean of every column is 0 ($\bar{x}_j = 0$ for all $j$).
 
----
-
-### 2. The Statistical Definition of Covariance
-
-The sample covariance between any two feature vectors (columns) $j$ and $k$ is defined as:
+By definition of Sample Covariance, the sample covariance between any two feature vectors (columns) $j$ and $k$ is:
 
 $$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} - \bar{x}_j)(x_{ik} - \bar{x}_k) $$
 
