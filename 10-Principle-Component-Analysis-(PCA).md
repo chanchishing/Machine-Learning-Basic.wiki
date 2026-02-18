@@ -26,10 +26,40 @@ To understand SVD intuitively, SVD as a machine that transforms a vector in spac
 
 - Rotate again: The matrix $U$ rotates the vector again to its final position.
 
-***The Power of "Truncated SVD"***
+### The Power of "Truncated SVD"
 
 Because the singular values in $\Sigma$ are sorted from largest to smallest, the first few values contain the most information about the matrix. The small values at the bottom usually represent noise.
  
 We can keep the top $k$ singular values and throw away the rest. This creates a "low-rank approximation" of the original matrix.
 
 Result: We have a smaller matrix (n x k) where k<p that requires less memory but still retains 95-99% of the important structure of the original data.
+
+### PCA 
+
+PCA's Goal: Keep the directions with the highest Variance and throw away the rest (In general, data with higher variance is embedding more information).
+
+Truncated SVD's Goal: Keep the components with the largest Singular Values and throw away the rest.
+
+Mathematically, they are the same thing because:
+
+$$ \text{Variance} \propto (\text{Singular Value})^2 $$
+
+(Specifically, Variance 
+λ
+=
+σ
+2
+n
+−
+1
+λ= 
+n−1
+σ 
+2
+ 
+​
+ ).
+
+So, selecting the top $k$singular values (SVD) is mathematically identical to selecting the top $k$ variance components (PCA).
+
+
