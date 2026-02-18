@@ -60,6 +60,6 @@ n−1
 ​
  ).
 
-So, selecting the top $k$singular values (SVD) is mathematically identical to selecting the top $k$ variance components (PCA).
+So, selecting the top $k$ singular values (SVD) is mathematically identical to selecting the top $k$ variance components (PCA).
 
 
