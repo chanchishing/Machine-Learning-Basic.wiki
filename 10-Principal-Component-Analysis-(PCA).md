@@ -1,6 +1,6 @@
 ## Singular Value Decomposition and PCA
 
-PCA make use of Singular Value Decomposition (SVD) to preserve information in a data set by transforming data along the major "Principal Axes"  so as reduce the no. of features.
+PCA makes use of Singular Value Decomposition (SVD) to preserve information in a data set by transforming data along the major "Principal Axes"  so as reduce the no. of features.
 
 SVD is a method for breaking a matrix down into three simpler, specific matrices. It allows us to simplify complex data, remove noise, and uncover the underlying patterns in a dataset.
 
@@ -12,11 +12,11 @@ Where:
 
 $X$: The original matrix (dimensions n × p). $X$ does not need to be square. It can be rectangular.
 
-$U$: The Left Singular Vectors (n × n). This is an orthonormal matrix.
+$U$: The Left Singular Vectors (n × n). This is an **Orthogonal** matrix (meaning its columns are **orthonormal** vectors with unit length).
 
 $\Sigma$: The Singular Values (n x p).  This is a diagonal matrix. The numbers on the diagonal are non-negative and are sorted in descending order. These numbers represent the "strength" or "importance" of the patterns found.
 
-$V^T$: The Right Singular Vectors (p × p).  This is the transpose of an orthonormal matrix.
+$V^T$: The Right Singular Vectors (p × p).  This is the transpose of an **Orthogonal** matrix (meaning its rows are **orthonormal** vectors with unit length).
 
 To understand SVD intuitively, SVD as a machine that transforms a vector in space (moves it, stretches it, rotates it).  SVD tells us that any linear transformation, no matter how complex, can be broken down into three simple steps:
 
@@ -90,10 +90,10 @@ Having learn $X^TX$ is the covariance matrix of a mean-centered matrix $X$. We c
 $$
 \begin{alignat*}{4}
 && X &= U\Sigma V^T && \\
-&& X^TX &= (U\Sigma V^T)^TU\Sigma V^T && \text{multiple both side by $X^T$}\\
+&& X^TX &= (U\Sigma V^T)^TU\Sigma V^T && \text{multiple both side by $X^T$ and substitue defnition of $X$}\\
 && X^TX &= V \Sigma^T U^T U\Sigma V^T && \\
-&& X^TX &= V \Sigma^T \Sigma V^T && U^TU=I~\because U \text{ is orthonormal}\\
-&& \dfrac{1}{n-1}X^TX &= V \dfrac{\Sigma^T \Sigma}{n-1} V^T &&\text{multiply sclar $\dfrac{1}{n-1}$ to both side}\\
+&& X^TX &= V \Sigma^T \Sigma V^T && U^TU=I~\because U \text{ is orthogonal}\\
+&& \dfrac{1}{n-1}X^TX &= V \dfrac{\Sigma^T \Sigma}{n-1} V^T &&\text{multiply scalar $\dfrac{1}{n-1}$ to both side}\\
 && C&= V \left(\dfrac{\Sigma^T \Sigma}{n-1}\right) V^T &&\\
 \end{alignat*}
 $$
@@ -110,11 +110,11 @@ By comparing our derived equation ($C = V \left( \frac{\Sigma^T \Sigma}{n-1} \ri
 1.  The Eigenvectors ($Q$) are the Right Singular Vectors ($V$).
 2.  The Eigenvalues ($\Lambda$) are related to the Singular Values ($\Sigma$) by the following formula:
 
-$$ \Lambda = \frac{\Sigma^2}{n-1} $$
+$$ \Lambda = \frac{\Sigma^T \Sigma}{n-1} $$
 
 Or, for each individual component $i$:
 
-$$ \lambda_i = \frac{\sigma_i^2}{n-1} $$
+$$ \lambda_i = \frac{\sigma_i^2}{n-1} \because $\Sigma is a diagonal Matrix of Singular Values $$
 
 The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
 
