@@ -114,7 +114,7 @@ $$ \Lambda = \frac{\Sigma^T \Sigma}{n-1} $$
 
 Or, for each individual component $i$:
 
-$$ \lambda_i = \frac{\sigma_i^2}{n-1} \because $\Sigma is a diagonal Matrix of Singular Values $$
+$$ \lambda_i = \frac{\sigma_i^2}{n-1}~~~~\text{  $\because \Sigma$ is a diagonal Matrix of Singular Values} $$
 
 The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
 
@@ -124,7 +124,7 @@ We can get further insight from the SVD decomposition result of $X$ in PCA.
 
 $$X=U\Sigma V^T$$
 
-**Loadings ($V$)**: For each row of $V$ (which is with p-elements), it tell the contribution (the load) of each feature (column) of the corresponding Principal Component Axis direction.
+**Loadings ($V$)**: For each row of $V$ (which is with p-elements), it tell the contribution (the load) of each feature (column) of the corresponding Principal Component Axis direction with column variance $$ as shown above.
 
 $$ PC_i = v_{1i}X_1 + v_{2i}X_2 + \dots + v_{pi}X_p $$
 
@@ -136,4 +136,4 @@ Combining with domain knowledge, knowing the Loading of different features on Pr
 
 $$Z=U\Sigma$$ 
 
-Each row of $Z$ tells the transformed feature values of each sample of in the space using the Principle Components as the basis.  Since vectors in $V$ is orthonormal, features in this transformed space is independent. 
+Each row of $Z$ tells the transformed feature values of each sample of in the space using the Principle Components as the basis.  Since vectors in $V$ is orthonormal, features in this transformed space is independent and the feature variance is $\lambda_i = \frac{\sigma_i^2}{n-1}$ as shown above. 
