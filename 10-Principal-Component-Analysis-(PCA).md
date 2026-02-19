@@ -199,5 +199,5 @@ Finally, the choice of $k$ depends on the downstream application of the PCA resu
 
 *   **Fidelity ($k$ is higher):** If the goal is **Machine Learning** (e.g., using PCA outputs as inputs for a Classifier), we prioritize keeping enough variance to ensure the model has all necessary information, even if we cannot visualize it.
 
-**Heuristic: Kaiser's Rule**
+*   **Heuristic: Kaiser's Rule**
 A simple rule of thumb often used in software is to drop any component with an Eigenvalue $\lambda < 1$. Since the input data is standardized (variance = 1), a component with $\lambda < 1$ explains *less* variance than a single original feature, suggesting it is not useful.
