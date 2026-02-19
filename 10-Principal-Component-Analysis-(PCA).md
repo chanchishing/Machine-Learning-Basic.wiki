@@ -136,4 +136,10 @@ Combining with domain knowledge, knowing the Loading of different features on Pr
 
 $$Z=U\Sigma$$ 
 
-Each row of $Z$ tells the transformed feature values of each sample of in the space using the Principle Components as the basis.  Since vectors in $V$ is orthonormal, features in this transformed space is independent and the feature variance is $\lambda_i = \frac{\sigma_i^2}{n-1}$ as shown above. 
+Each row of $Z$ tells the transformed feature values of each sample of in the space using the Principle Components as the basis.  Since vectors in $V$ is orthonormal, features in this transformed space is independent and the feature variance is $\lambda_i = \frac{\sigma_i^2}{n-1}$ as shown above.
+
+**Biplot of Loadings and Scores** : We can plot both the Loading and Scores on a single graph with 2 Principle Components (usually PC1 and PC2) as the x-axis and y-axis of the graph.  
+
+- Points (dots) on the graph will represent the score value of samples in the space of the 2 Principle Components.  We can observe if there is any clustering of data points in the space of the 2 Principle Components.
+
+- Arrows (vector) originating from the origin of the graph represents the Loading of different original features with respect to the 2 Principle Components of the graph.  An arrow pointing to the same general (or opposite ) direction of a Principle Component indicate its correlation (or negatively correlated) with the Component.  An the length of the arrow indicates the strength of the correlation.  
