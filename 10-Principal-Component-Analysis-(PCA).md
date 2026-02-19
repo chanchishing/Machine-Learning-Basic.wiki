@@ -40,6 +40,8 @@ PCA's Goal: Keep the directions with the highest Variance and throw away the res
 
 Truncated SVD's Goal: Keep the components with the largest Singular Values and throw away the rest.
 
+PCA relies on the property of SVD applied on **mean centered** input matrix.  Therefore, the input dataset **MUST** be pre-processed to center to the mean before running SVD (unless calling a library that will do the preprocessing under the hood).  
+
 #### - Covariance Matrix is related to the term $X^TX$ (for a mean centered $X$)
 
 The below shows that for a **mean-centered** dataset $X$, the sample covariance matrix is $\frac{1}{n-1}X^TX$.  
