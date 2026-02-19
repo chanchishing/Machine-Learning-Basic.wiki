@@ -60,29 +60,26 @@ $$
 
 By definition of Sample Covariance, the sample covariance between any two feature vectors (columns) $j$ and $k$ is:
 
-$$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} - \bar{x}_j)(x_{ik} - \bar{x}_k) $$
+$$ c_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} - \bar{x}_j)(x_{ik} - \bar{x}_k) $$
 
 Since the data is **centered**, we know that $\bar{x}_j = 0$ and $\bar{x}_k = 0$. The formula simplifies to:
 
-$$ q_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} \cdot x_{ik}) \cdot\cdot\cdot\cdot\cdot\cdot \\{1\\}$$
+$$ c_{jk} = \frac{1}{n-1} \sum_{i=1}^{n} (x_{ij} \cdot x_{ik}) \cdot\cdot\cdot\cdot\cdot\cdot \\{1\\}$$
 
 Also note the term $\sum_{i=1}^{n} x_{ij} x_{ik}$ is actually the **Dot Product** of column $j$ and column $k$.
-
-Since the dot product of each column in $X$ is actually $X^TX$
 
 We can break down the multiplication of $X^TX$ as we multiply row $j$ of $X^T$ by column $k$ of $X$ and sum them up.  The dot product of $j$-th and $k$-th column vector of length $n$ is:
 
 $$ (X^TX)_{jk} = \sum_{i=1}^{n} x_{ij} x_{ik} \cdot\cdot\cdot\cdot\cdot\cdot \\{2\\}$$
 
-To get the full covariance matrix ($Q$), we combine{1} and {2} by multiply the matrix $X^TX$ by the scaling factor $\frac{1}{n-1}$:
+To get the full covariance matrix ($C$), we combine{1} and {2} by multiply the matrix $X^TX$ by the scaling factor $\frac{1}{n-1}$:
 
-$$ Q = \frac{1}{n-1} X^T X $$
+$$ C = \frac{1}{n-1} X^T X $$
 
-This matrix $Q$ is now the Covariance Matrix of the **mean centered** matrix $X$, where:
+This matrix $C$ is now the Covariance Matrix of the **mean centered** matrix $X$, where:
 - The diagonal elements $(j,j)$ are the **Variances** of feature $j$.
 - The off-diagonal elements $(j,k)$ are the **Covariances** between feature $j$ and feature $k$.
 
-***
 
 #### - Connecting PCA and SVD
 
@@ -95,16 +92,11 @@ $$
 && X^TX &= V \Sigma^T U^T U\Sigma V^T && \\
 && X^TX &= V \Sigma^T \Sigma V^T && U^TU=I~\because U \text{ is orthonormal}\\
 && \dfrac{1}{n-1}X^TX &= V \dfrac{\Sigma^T \Sigma}{n-1} V^T &&\text{multiply sclar $\dfrac{1}{n-1}$ to both side}\\
-&& Q&= V \left(\dfrac{\Sigma^T \Sigma}{n-1}\right) V^T &&\\
+&& C&= V \left(\dfrac{\Sigma^T \Sigma}{n-1}\right) V^T &&\\
 \end{alignat*}
 $$
 
-
-
-
-### Comparison and Conclusion
-
-The standard **Spectral Decomposition (Eigendecomposition)** of a covariance matrix is defined as:
+The standard **Spectral Decomposition (Eigendecomposition)** of a covariance matrix (which is a Symmetric Matix)is defined as:
 
 $$ C = Q \Lambda Q^T $$
 
@@ -113,8 +105,8 @@ $$ C = Q \Lambda Q^T $$
 
 By comparing our derived equation ($C = V \left( \frac{\Sigma^T \Sigma}{n-1} \right) V^T$) with the standard definition ($C = Q \Lambda Q^T$), we can conclude two things:
 
-1.  ** The Eigenvectors ($Q$) are the Right Singular Vectors ($V$).**
-2.  **The Eigenvalues ($\Lambda$) are related to the Singular Values ($\Sigma$) by the following formula:**
+1.  The Eigenvectors ($Q$) are the Right Singular Vectors ($V$).
+2.  The Eigenvalues ($\Lambda$) are related to the Singular Values ($\Sigma$) by the following formula:
 
 $$ \Lambda = \frac{\Sigma^2}{n-1} $$
 
@@ -122,6 +114,5 @@ Or, for each individual component $i$:
 
 $$ \lambda_i = \frac{\sigma_i^2}{n-1} $$
 
-**Interpretation:**
 The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
 
