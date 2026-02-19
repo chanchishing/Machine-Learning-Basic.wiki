@@ -131,3 +131,9 @@ $$ PC_i = v_{1i}X_1 + v_{2i}X_2 + \dots + v_{pi}X_p $$
 Since vectors in $V$ are orthonormal, the $v$'s inside $V$ is between -1 and 1. When a $v$ in a row is close to zero means the feature has little concern to that Principal Components Axis.  And when a $v$ is close to 1 (or -1) it means it make important contribution to the positive (or opposite) direction of the Principal Component Axis.  
 
 Combining with domain knowledge, knowing the Loading of different features on Principal Components may help to interpret the real business/scientific meaning of the Principal Components discovered. 
+
+**Scores ($U\Sigma$)** : If we did'nt do any dimension reduction and use the full SVD decomposition, the product of $U\Sigma$ is a n x p matrix. Let set it to $Z$.
+
+$$Z=U\Sigma$$ 
+
+Each row of $Z$ tells the transformed feature values of each sample of in the space using the Principle Components as the basis.  Since vectors in $V$ is orthonormal, features in this transformed space is independent. 
