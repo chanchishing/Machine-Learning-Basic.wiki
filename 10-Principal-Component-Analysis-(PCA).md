@@ -118,3 +118,14 @@ $$ \lambda_i = \frac{\sigma_i^2}{n-1} \because $\Sigma is a diagonal Matrix of S
 
 The Variance ($\lambda$) is the average of the squared Singular Values ($\sigma^2$) (Sums of Squares).
 
+### Interpreting PCA Result
+
+We can get further insight from the SVD decomposition result of $X$ in PCA.
+
+$$X=U\Sigma V^T$$
+
+Loadings ($V$): For each row of $V$ (which is with p-elements), it tell the contribution of each feature (column) of the corresponding Principal Component Axis.
+
+$$ PC_i = v_{1i}X_1 + v_{2i}X_2 + \dots + v_{pi}X_p $$
+
+Since vectors in $V$ are orthonormal, the $v$'s inside $V$ is between -1 and 1. When a $v$ in a row is close to zero means the feature has little concern to that Principal Components Axis.  And when a $v$ is close to 1 (or -1) it means it make important contribution to the positive (or opposite) direction of the Principal Components Axis.   
