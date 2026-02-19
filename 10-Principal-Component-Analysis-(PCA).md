@@ -143,3 +143,61 @@ Each row of $Z$ tells the transformed feature values of each sample of in the sp
 - Points (dots) on the graph will represent the score value of samples in the space of the 2 Principle Components.  We can observe if there is any clustering of data points in the space of the 2 Principle Components.
 
 - Arrows (vector) originating from the origin of the graph represents the Loading of different original features with respect to the 2 Principle Components of the graph.  An arrow pointing to the same general (or opposite ) direction of a Principle Component indicate its correlation (or negatively correlated) with the Component.  An the length of the arrow indicates the strength of the correlation.  
+
+### Choosing Number of Components
+PCA makes use of Singular Value Decomposition (SVD) to preserve information in a data set by transforming data along the major "Principal Axes" so as reduce the no. of features.  We would like to preserve the variance (information) in the dataset with reduce the no. of transformed features to simply model complexity.
+
+
+
+Elbow method ... plotting Scree plot  ... diminishing return of increase in variance with increase in number of Components
+
+Or plot cumulative variance explained vs no. of component and set up thershold on % of variance to reach stop increase number of Components when the threshold is reach 
+
+Bootstrapping/cross-validation to see stability of variance explained for chossen number of Components
+
+Trade off of Interpretability vs Fidelity 
+
+Bootstrapping to see stability of varaince explained
+
+### Choosing Number of Components
+
+PCA makes use of Singular Value Decomposition (SVD) to preserve information in a dataset by transforming data along the major "Principal Axes" so as to reduce the number of features. The primary objective is to preserve the maximum amount of **Variance** (information) in the dataset while reducing the number of transformed features ($k$) to simplify model complexity.
+
+There is no single "correct" number of components ($k$), some methods exist to balance between data compression and information loss.
+
+***1. The Scree Plot (The Elbow Method)***
+
+**Scree Plot** plots the Explained Variance (the Eigenvalues) (y-axis) against the Number of Components (x-axis).  Because SVD sorts singular values in descending order, the plot typically shows a steep drop-off followed by a "flat tail."
+
+- **Diminishing Returns:** The first few components usually capture the signal, while the later components capture noise (small variance).
+
+- **The Elbow:** Look for the "kink" or "elbow" in the curve where the steep drop levels off. This point marks the diminishing return where adding more components contributes little new information.
+
+***2. Cumulative Explained Variance Threshold***
+This method set a threshold for the total information want to keep (e.g., 90% or 95%).
+
+Recall that the proportion of variance explained (PVE) by the $i$-th component is:
+
+$$ \text{PVE}_i = \frac{\lambda_i}{\sum_{j=1}^{p} \lambda_j} $$
+
+The **Cumulative PVE** for the top $k$ components is:
+
+$$ \text{Cumulative PVE}_k = \sum_{i=1}^{k} \text{PVE}_i $$
+
+- Calculate the cumulative sum of the explained variance ratios.
+- Select the smallest integer $k$ such that $\text{Cumulative PVE}_k \ge \text{Threshold}$.
+
+
+***Stability Analysis (Bootstrapping)***
+In real-world data, eigenvalues can be unstable due to outliers or sampling noise. If a component represents real signal, its explained variance should remain stable if we slightly change the dataset.  And we could verify that using Bootstrapping (resampling with replacement and cross-validate result) to observe stability of result across resampling result. 
+
+
+***Trade-off: Interpretability vs. Fidelity***
+Finally, the choice of $k$ depends on the downstream application of the PCA result.
+
+*   **Interpretability ($k=2$ or $3$):** If the goal is **Data Visualization** (e.g., Biplots), we are will to choose $k=2$ or $k=3$. We accept a higher loss of information in exchange for the ability to "see" the data structure.
+
+*   **Fidelity ($k$ is higher):** If the goal is **Machine Learning** (e.g., using PCA outputs as inputs for a Classifier), we prioritize keeping enough variance to ensure the model has all necessary information, even if we cannot visualize it.
+
+**Heuristic: Kaiser's Rule**
+A simple rule of thumb often used in software is to drop any component with an Eigenvalue $\lambda < 1$. Since the input data is standardized (variance = 1), a component with $\lambda < 1$ explains *less* variance than a single original feature, suggesting it is not useful.
