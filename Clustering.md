@@ -82,19 +82,16 @@ $$
 \sum_{i \in C_k} x_i - \sum_{i \in C_k} \mu_k = 0
 $$
     
-Since $\mu_k$ is a constant in the summation, $\sum \mu$ becomes the count of points in the cluster ($|C_k|$) times $\mu$:
+Since $\mu_k$ is a constant in the summation, $\sum \mu_k$ becomes the count of points in the cluster ($|C_k|$) times $\mu_k$:
+
+$$\sum_{i \in C_k} x_i - |C_k|\mu_k = 0$$
+
 $$
-\sum_{i \in C_k} x_i - |C_k|\mu = 0
+|C_k|\mu_k = \sum_{i \in C_k} x_i
 $$
 
 $$
-|C_k|\mu = \sum_{i \in C_k} x_i
-$$
-
-3.  **Result:**
-    
-$$
-\mu = \frac{\sum x_i}{|C_k|}
+\mu_k = \frac{\sum x_i}{|C_k|}
 $$
 
 **Conclusion:** The optimal centroid position is the **mean** of the points in the cluster. Since the function is convex (quadratic), setting the gradient to 0 ensures a global minimum for this step.
