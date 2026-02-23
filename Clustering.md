@@ -73,16 +73,16 @@ To find the minimum, we take the derivative of the loss function with respect to
 1.  **Derivative:**
     
 $$
-\frac{\partial}{\partial \mu} \sum_{i \in C_k} \left\lVert x_i - \mu\right\rVert^2 = -2 \sum_{i \in C_k} (x_i - \mu) = 0
+\frac{\partial}{\partial \mu_k} \sum_{i \in C_k} \left\lVert x_i - \mu_k\right\rVert^2 = -2 \sum_{i \in C_k} (x_i - \mu_k) = 0
 $$
 
-2.  **Solve for $\mu$:**
+2.  **Solve for $\mu_k$:**
     
 $$
-\sum_{i \in C_k} x_i - \sum_{i \in C_k} \mu = 0
+\sum_{i \in C_k} x_i - \sum_{i \in C_k} \mu_k = 0
 $$
     
-Since $\mu$ is a constant in the summation, $\sum \mu$ becomes the count of points in the cluster ($|C_k|$) times $\mu$:
+Since $\mu_k$ is a constant in the summation, $\sum \mu$ becomes the count of points in the cluster ($|C_k|$) times $\mu$:
 $$
 \sum_{i \in C_k} x_i - |C_k|\mu = 0
 $$
