@@ -1,4 +1,4 @@
-## K-Means Convergence Proof
+## K-Means Clustering
 
 ### Objective Function
 
@@ -33,6 +33,8 @@ Update the centroids $\mu$ by calculating the mean of the points assigned to tha
 $$
 \mu_k^{(t)} = \frac{1}{|C_k^{(t)}|} \sum_{i \in C_k^{(t)}} x_i
 $$
+
+## K-Means Clustering Convergency
 
 ### Proof: Assignment Step Decreases J
 
