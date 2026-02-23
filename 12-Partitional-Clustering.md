@@ -104,4 +104,4 @@ $$
 
 ## Probabilistic Clustering
 
-Probabilisitic Clustering using [EM Algorithm](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) can be found here.
+Probabilisitic Clustering using [EM Algorithm (Expectation Maximization)](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) can be found here.
