@@ -48,7 +48,7 @@ $$
 Because we specifically choose the minimum distance, the following inequality holds for all other possible clusters $k'$:
 
 $$
-||x_i - \mu_{k^*}||^2 \le ||x_i - \mu_{k'}||^2 \quad \forall k' \in \{1, \dots, K\}
+\left\lVert x_i - \mu_{k^*}\right\rVert^2 \le \left\lVert x_i - \mu_{k'}\right\rVert^2 \quad \forall k' \in \\{1, \dots, K\\}
 $$
 
 Since the distance for every individual point decreases (or stays the same), the total sum of squares must also decrease (or stay the same).
