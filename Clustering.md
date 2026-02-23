@@ -17,10 +17,11 @@ $$
 
 ### The Algorithm
 
-The algorithm repeats the following two steps until convergence (when assignments stop changing):
+The algorithm repeats (loop) the following two steps until convergence (when assignments stop changing):
 
 #### Step A: Assignment Step
-Assign every point $i$ to the closest centroid $k$.
+At the $t$-th iteration  of the loop, assign every point $i$ to the closest centroid $k$. ($k'$ represents an iterator cycles through every available cluster ID. $\\{1,2, \cdots, k\\}$)
+
 
 $$
 C_k^{(t)} = \left\\{i : \left\lVert x_i - \mu_k^{(t-1)}\right\rVert^2 \le \left\lVert x_i - \mu_{k'}^{(t-1)}\right\rVert^2 \quad \forall k' \right\\}
