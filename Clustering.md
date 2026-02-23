@@ -57,9 +57,7 @@ $$
 \Rightarrow J(C^{(t)}, \mu^{(t-1)}) \le J(C^{(t-1)}, \mu^{(t-1)})
 $$
 
----
-
-## 4. Proof: Update Step Decreases J (Yellow Text)
+### Proof: Update Step Decreases J
 
 **Claim:** The update step doesn't increase $J$.
 
@@ -67,32 +65,37 @@ $$
 We hold the cluster assignments $C$ fixed and optimize the centroids $\mu$. We want to find the $\mu_k$ that minimizes the sum of squared errors.
 
 $$
-\mu_k^* = \underset{\mu}{\text{argmin}} \sum_{i \in C_k} ||x_i - \mu_k||^2
+\mu_k^* = \underset{\mu}{\text{argmin}} \sum_{i \in C_k} \left\lVert x_i - \mu_k \right\rVert^2
 $$
 
 To find the minimum, we take the derivative of the loss function with respect to $\mu$ and set it to zero (finding the stationary point):
 
 1.  **Derivative:**
-    $$
-    \frac{\partial}{\partial \mu} \sum_{i \in C_k} ||x_i - \mu||^2 = -2 \sum_{i \in C_k} (x_i - \mu) = 0
-    $$
+    
+$$
+\frac{\partial}{\partial \mu} \sum_{i \in C_k} \left\lVert x_i - \mu\right\rVert^2 = -2 \sum_{i \in C_k} (x_i - \mu) = 0
+$$
 
 2.  **Solve for $\mu$:**
-    $$
-    \sum_{i \in C_k} x_i - \sum_{i \in C_k} \mu = 0
-    $$
-    Since $\mu$ is a constant in the summation, $\sum \mu$ becomes the count of points in the cluster ($|C_k|$) times $\mu$:
-    $$
-    \sum_{i \in C_k} x_i - |C_k|\mu = 0
-    $$
-    $$
-    |C_k|\mu = \sum_{i \in C_k} x_i
-    $$
+    
+$$
+\sum_{i \in C_k} x_i - \sum_{i \in C_k} \mu = 0
+$$
+    
+Since $\mu$ is a constant in the summation, $\sum \mu$ becomes the count of points in the cluster ($|C_k|$) times $\mu$:
+$$
+\sum_{i \in C_k} x_i - |C_k|\mu = 0
+$$
+
+$$
+|C_k|\mu = \sum_{i \in C_k} x_i
+$$
 
 3.  **Result:**
-    $$
-    \mu = \frac{\sum x_i}{|C_k|}
-    $$
+    
+$$
+\mu = \frac{\sum x_i}{|C_k|}
+$$
 
 **Conclusion:** The optimal centroid position is the **mean** of the points in the cluster. Since the function is convex (quadratic), setting the gradient to 0 ensures a global minimum for this step.
 
