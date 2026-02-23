@@ -23,8 +23,10 @@ The algorithm repeats the following two steps until convergence (when assignment
 Assign every point $i$ to the closest centroid $k$.
 
 $$
-C_k^{(t)} = \\{i : \left\lVert x_i - \mu_k^{(t-1)}\right\rVert^2 \le \left\lVert x_i - \mu_{k'}^{(t-1)}\right\rVert^2 \quad \forall k' \\}
+C_k^{(t)} = \left\\{i : \left\lVert x_i - \mu_k^{(t-1)}\right\rVert^2 \le \left\lVert x_i - \mu_{k'}^{(t-1)}\right\rVert^2 \quad \forall k' \right\\}
 $$
+
+
 
 ### Step B: Update Step
 Update the centroids $\mu$ by calculating the mean of the points assigned to that cluster.
