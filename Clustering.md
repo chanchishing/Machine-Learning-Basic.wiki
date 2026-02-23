@@ -1,10 +1,6 @@
-# K-Means Convergence Proof
+## K-Means Convergence Proof
 
-These notes cover the proof that the K-Means algorithm converges by minimizing the Within-Cluster Sum of Squares (WCSS) objective function.
-
----
-
-## 1. Objective Function (Red Text)
+### Objective Function (Red Text)
 
 K-means aims to minimize the **Within-Cluster Sum of Squares (WCSS)**.
 
@@ -19,13 +15,11 @@ $$
 *   $\mu = \{\mu_1, ..., \mu_K\}$: The set of centroids.
 *   $x_i$: Data points.
 
----
-
-## 2. The Algorithm Loop (Red Text)
+### The Algorithm
 
 The algorithm repeats the following two steps until convergence (when assignments stop changing):
 
-### Step A: Assignment Step
+#### Step A: Assignment Step
 Assign every point $i$ to the closest centroid $k$.
 
 $$
@@ -38,8 +32,6 @@ Update the centroids $\mu$ by calculating the mean of the points assigned to tha
 $$
 \mu_k^{(t)} = \frac{1}{|C_k^{(t)}|} \sum_{i \in C_k^{(t)}} x_i
 $$
-
-> **Note on Convergence Graph:** The graph in the bottom right shows the value of the objective function ($J$) on the Y-axis decreasing with every step (Assignment $A_1$, Update $U_1$, $A_2$, $U_2$, etc.).
 
 ---
 
