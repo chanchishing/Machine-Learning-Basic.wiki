@@ -125,7 +125,7 @@ $$ s_i = \dfrac{b_i - a_i}{\max(a_i, b_i)} $$
 **Where:**
 *   $a_i$: **Cohesion**. The average distance between point $i$ and all other points in the **same** cluster.
 *   $b_i$: **Separation**. The average distance between point $i$ and all points in the **nearest** neighbouring cluster (i.e., the cluster that $i$ would belong to if it were not in its current cluster).
-*   The denominator acts as a **normalization factor** to bound the score between -1 and +1
+*   The denominator acts as a normalization factor to bound the score between -1 and +1
 
 #### Interpretation of the Score
 The mean of all $s_i$ values represents the overall Silhouette Score, ranging from -1 to +1:
