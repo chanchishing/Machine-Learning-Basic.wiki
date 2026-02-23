@@ -101,3 +101,5 @@ $$
 $$
 J_A^{(t)} \le J^{(t-1)}
 $$
+
+## Probabilistic Clustering
