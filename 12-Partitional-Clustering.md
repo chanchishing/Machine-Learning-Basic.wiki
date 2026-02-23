@@ -106,3 +106,7 @@ $$
 
 Probabilisitic Clustering using [EM Algorithm (Expectation Maximization)](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) can be found here.
 
+## Choosing Number of Clusters (K)
+
+[**Elbow Method**](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) similar to that of choosing number of components in PCA can be employed but plotting the **Within-Cluster Sum of Squares (WCSS)* against the number of Cluster.
+
