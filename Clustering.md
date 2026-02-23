@@ -1,6 +1,6 @@
 ## K-Means Convergence Proof
 
-### Objective Function (Red Text)
+### Objective Function
 
 K-means aims to minimize the **Within-Cluster Sum of Squares (WCSS)**.
 
@@ -20,25 +20,21 @@ $$
 The algorithm repeats (loop) the following two steps until convergence (when assignments stop changing):
 
 #### Step A: Assignment Step
-At the $t$-th iteration  of the loop, assign every point $i$ to the closest centroid $k$. ($k'$ represents an iterator cycles through every available cluster ID. $\\{1,2, \cdots, k\\}$)
+At the $t$-th iteration  of the loop, assign every point $i$ to the closest centroid $k$. ($k'$ represents an iterator cycles through every available cluster ID. $\\{1,2, \cdots, K\\}$)
 
 
 $$
 C_k^{(t)} = \left\\{i : \left\lVert x_i - \mu_k^{(t-1)}\right\rVert^2 \le \left\lVert x_i - \mu_{k'}^{(t-1)}\right\rVert^2 \quad \forall k' \right\\}
 $$
 
-
-
-### Step B: Update Step
+#### Step B: Update Step
 Update the centroids $\mu$ by calculating the mean of the points assigned to that cluster.
 
 $$
 \mu_k^{(t)} = \frac{1}{|C_k^{(t)}|} \sum_{i \in C_k^{(t)}} x_i
 $$
 
----
-
-## 3. Proof: Assignment Step Decreases J (Green Text)
+### Proof: Assignment Step Decreases J
 
 **Claim:** The assignment step cannot increase $J$.
 
@@ -46,7 +42,7 @@ $$
 For each data point $x$, we choose a specific cluster $k^*$ that minimizes the squared Euclidean distance.
 
 $$
-k^* = \underset{k}{\text{argmin}} ||x_i - \mu_k||^2
+k^* = \underset{k}{\text{argmin}} \left\lVert x_i - \mu_k\right\rVert^2
 $$
 
 Because we specifically choose the minimum distance, the following inequality holds for all other possible clusters $k'$:
