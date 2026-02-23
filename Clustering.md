@@ -7,7 +7,7 @@ K-means aims to minimize the **Within-Cluster Sum of Squares (WCSS)**.
 The objective function $J$ is defined as:
 
 $$
-J(C, \mu) = \sum_{k=1}^{K} \sum_{i \in C_k} ||x_i - \mu_k||^2
+J(C, \mu) = \sum_{k=1}^{K} \sum_{i \in C_k} \left\lVert x_i - \mu_k \right\rVert^2
 $$
 
 **Where:**
