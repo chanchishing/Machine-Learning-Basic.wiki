@@ -124,11 +124,12 @@ $$ s_i = \dfrac{b_i - a_i}{\max(a_i, b_i)} $$
 
 **Where:**
 *   $a_i$: **Cohesion**. The average distance between point $i$ and all other points in the **same** cluster.
-*   $b_i$: **Separation**. The average distance between point $i$ and all points in the **nearest** neighboring cluster (i.e., the cluster that $i$ would belong to if it were not in its current cluster).
+*   $b_i$: **Separation**. The average distance between point $i$ and all points in the **nearest** neighbouring cluster (i.e., the cluster that $i$ would belong to if it were not in its current cluster).
+*   The denominator acts as a **normalization factor** to bound the score between -1 and +1
 
 #### Interpretation of the Score
 The mean of all $s_i$ values represents the overall Silhouette Score, ranging from -1 to +1:
 
-*   **Close to +1 (Excellent):** The point is far away from neighboring clusters and close to its own cluster members.
-*   **Close to 0 (Overlapping):** The point is on or very close to the decision boundary between two neighboring clusters.
-*   **Negative (Wrong Assignment):** The point is closer to a neighboring cluster than to its assigned cluster, indicating it may have been assigned to the wrong group.
+*   **Close to +1 (Excellent):** The point is far away from neighbouring clusters and close to its own cluster members.
+*   **Close to 0 (Overlapping):** The point is on or very close to the decision boundary between two neighbouring clusters.
+*   **Negative (Wrong Assignment):** The point is closer to a neighbouring cluster than to its assigned cluster, indicating it may have been assigned to the wrong group.
