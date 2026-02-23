@@ -106,7 +106,29 @@ $$
 
 Probabilisitic Clustering using [EM Algorithm (Expectation Maximization)](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) can be found here.
 
+
 ## Choosing Number of Clusters (K)
 
-[**Elbow Method**](https://github.com/chanchishing/Machine-Learning-Basic/wiki/10-Principal-Component-Analysis-(PCA)#choosing-number-of-components) similar to that of choosing number of components in PCA can be employed but plotting the **Within-Cluster Sum of Squares (WCSS)* against the number of Cluster.
+There are two primary methods for determining the optimal number of clusters ($K$) in K-Means.
 
+### 1. The Elbow Method
+Similar to [choosing the number of components in PCA](https://github.com/chanchishing/Machine-Learning-Basic/wiki/10-Principal-Component-Analysis-(PCA)#choosing-number-of-components), the Elbow Method involves plotting the **Within-Cluster Sum of Squares (WCSS)** against the number of clusters ($K$).
+
+*   **Goal:** Identify the "elbow" point where adding more clusters no longer significantly reduces the WCSS.
+*   **Limitation:** WCSS only measures **cohesion** (how close cluster members are to their centroid). It does not measure **separation** (how distinct the clusters are from one another).
+
+### 2. Silhouette Score
+The **Silhouette Score** is a more robust metric because it evaluates **both** cohesion and separation. It is calculated for each data point $i$ as:
+
+$$ s_i = \dfrac{b_i - a_i}{\max(a_i, b_i)} $$
+
+**Where:**
+*   $a_i$: **Cohesion**. The average distance between point $i$ and all other points in the **same** cluster.
+*   $b_i$: **Separation**. The average distance between point $i$ and all points in the **nearest** neighboring cluster (i.e., the cluster that $i$ would belong to if it were not in its current cluster).
+
+#### Interpretation of the Score
+The mean of all $s_i$ values represents the overall Silhouette Score, ranging from -1 to +1:
+
+*   **Close to +1 (Excellent):** The point is far away from neighboring clusters and close to its own cluster members.
+*   **Close to 0 (Overlapping):** The point is on or very close to the decision boundary between two neighboring clusters.
+*   **Negative (Wrong Assignment):** The point is closer to a neighboring cluster than to its assigned cluster, indicating it may have been assigned to the wrong group.
