@@ -103,3 +103,5 @@ J_A^{(t)} \le J^{(t-1)}
 $$
 
 ## Probabilistic Clustering
+
+Probabilisitic Clustering using [EM Algorithm](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#probabilistic-clustering) can be found here.
