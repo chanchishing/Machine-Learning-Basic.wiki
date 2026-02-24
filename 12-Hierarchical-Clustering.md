@@ -1,0 +1,1 @@
+Notes on [Hierarchical Clustering](https://github.com/chanchishing/Data-Mining-Methods/wiki/Module-3-%E2%80%90-Cluster#hierarchical-clustering-methods) can be found here
