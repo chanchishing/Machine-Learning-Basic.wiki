@@ -25,19 +25,22 @@ Standard SVD ($X = U\Sigma V^T$) has a major limitation: **It requires a complet
 
 **Solution:** We use an **Iterative Algorithm**. We make a rough guess, find the patterns, update the guess, and repeat.
 
-
 ### 3. The Mathematical Setup
 
 Based on the lecture slides, we approximate the data matrix $X$ using a Low-Rank approximation of rank $M$:
 
-$$ X \approx A B^T $$
+$$ X \approx X_M = U_M \Sigma_M V_M^T = A B^T $$
 
 Where:
 *   **$X$**: The Data Matrix ($n \times p$).
+*   **$U_M, \Sigma_M, V_M^T$**: The **Truncated SVD** components used to construct the approximation.
+    *   **$U_M$**: The top $M$ Left Singular Vectors (Dimensions: **$n \times M$**).
+    *   **$\Sigma_M$**: The top $M$ Singular Values. **Note:** This is a square diagonal matrix (Dimensions: **$M \times M$**).
+    *   **$V_M^T$**: The top $M$ Right Singular Vectors (Dimensions: **$M \times p$**).
 *   **$A$**: The **Row Factors** ($n \times M$). (e.g., User preferences).
-    *   Derived from $U\Sigma$ in standard SVD.
+    *   Derived from the product of $U_M$ and $\Sigma_M$.
 *   **$B$**: The **Column Factors** ($p \times M$). (e.g., Movie characteristics).
-    *   Derived from $V$ in standard SVD.
+    *   Derived from $V_M$ (such that $B^T$ matches the dimension of $V_M^T$).
 *   **$M$**: The rank (number of components we keep).
 
 **The Reconstruction Formula:**
@@ -48,8 +51,15 @@ $$ \hat{x}_{ij} = \sum_{m=1}^{M} a_{im} b_{jm} $$
 *   $a_{im}$: How much User $i$ cares about Factor $m$.
 *   $b_{jm}$: How much Item $j$ belongs to Factor $m$.
 
----
 
+
+
+
+
+
+
+
+---
 ### 4. The Algorithm (Iterative SVD)
 
 Since we cannot run SVD on missing data, we use the following iterative loop until the values stabilize ("converge").
