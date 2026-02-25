@@ -133,3 +133,17 @@ The mean of all $s_i$ values represents the overall Silhouette Score, ranging fr
 *   **Close to +1 (Excellent):** The point is far away from neighbouring clusters and close to its own cluster members.
 *   **Close to 0 (Overlapping):** The point is on or very close to the decision boundary between two neighbouring clusters.
 *   **Negative (Wrong Assignment):** The point is closer to a neighbouring cluster than to its assigned cluster, indicating it may have been assigned to the wrong group.
+
+### 3. Dunn Index
+The **Dunn Index (DI)** focuses on identifying clusters that are compact and well-separated. It is defined as the ratio of the **minimum inter-cluster distance** to the **maximum intra-cluster distance**.
+
+$$ DI = \dfrac{\min_{1 \le i < j \le K} \delta(C_i, C_j)}{\max_{1 \le k \le K} \Delta(C_k)} $$
+
+**Where:**
+*   $\delta(C_i, C_j)$: **Inter-cluster distance**. The distance between cluster $C_i$ and cluster $C_j$ (separation).
+*   $\Delta(C_k)$: **Intra-cluster distance**. The distance between elements within cluster $C_k$, often representing the "diameter" of the cluster (cohesion).
+
+#### Interpretation of the Score
+*   **Higher Value (Better):** A higher Dunn Index indicates that the clusters are compact (small denominator) and far apart from each other (large numerator).
+*   **Goal:** Maximize the index. The $K$ value that yields the highest Dunn Index is often considered the optimal number of clusters.
+*   **Limitation:** As the number of clusters increases, the calculation becomes computationally expensive, and the index is highly sensitive to noise and outliers.
