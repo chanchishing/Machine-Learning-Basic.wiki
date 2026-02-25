@@ -51,18 +51,9 @@ $$ \hat{x}_{ij} = \sum_{m=1}^{M} a_{im} b_{jm} $$
 *   $a_{im}$: How much User $i$ cares about Factor $m$.
 *   $b_{jm}$: How much Item $j$ belongs to Factor $m$.
 
-
-
-
-
-
-
-
-
----
 ### 4. The Algorithm (Iterative SVD)
 
-Since we cannot run SVD on missing data, we use the following iterative loop until the values stabilize ("converge").
+Since we cannot run SVD on missing data, we use the following iterative loop until the values stabilize ("converge") to minima (no guarantee of global minima).
 
 #### Step 1: Initialization (The Rough Guess)
 We must start with a full matrix. A common approach is **Mean Imputation**.
@@ -70,7 +61,7 @@ For every missing entry $(i, j)$, fill it with the column mean $\bar{x}_j$:
 
 $$ x_{ij}^{(0)} = \bar{x}_j $$
 
-*   *Status:* We now have a full matrix, but the filled values are "boring" (they have no correlation structure).
+Other choice of initial impute value include Zero Imputation, Random Imputation.  However choice of initial value to impute may affect whether algorithm will converge to converge to different local minima.
 
 #### Step 2: Low-Rank Approximation (The Pattern Finding)
 We perform SVD on the currently filled matrix $X^{(t)}$.
@@ -82,12 +73,11 @@ This gives us refined matrices $A$ (Users) and $B$ (Items) that capture the stro
 
 #### Step 3: Reconstruction & Update (The Imputation)
 We use $A$ and $B$ to predict what the values *should* be.
-**Crucially**, we only update the **missing** values. We leave the observed (known) data exactly as it is.
+**Crucially**, we only update the **missing** values. We leave the observed (known) data exactly as it is.  The missing values are now replaced with "smarter" guesses based on the correlations found in Step 2
 
 For every missing spot $(i, j)$:
-$$ x_{ij}^{(t+1)} = \sum_{m=1}^{M} a_{im}^{(t+1)} b_{jm}^{(t+1)} $$
 
-*   *Status:* The missing values are now replaced with "smarter" guesses based on the correlations found in Step 2.
+$$ x_{ij}^{(t+1)} = \sum_{m=1}^{M} a_{im}^{(t+1)} b_{jm}^{(t+1)} $$
 
 #### Step 4: Repeat
 Go back to **Step 2**.
@@ -97,11 +87,3 @@ Go back to **Step 2**.
 
 **Stop** when the values stop changing (Convergence).
 
----
-
-### Summary
-1.  **Start:** Fill holes with the Average.
-2.  **Factorize:** Break the matrix into Factors ($A$ and $B$).
-3.  **Predict:** Use $A$ and $B$ to calculate what the missing values *should* be based on latent correlations.
-4.  **Update:** Put those new predictions into the missing slots (keeping real data fixed).
-5.  **Loop:** Repeat until stable.
