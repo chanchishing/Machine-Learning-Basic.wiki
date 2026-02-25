@@ -1,6 +1,6 @@
 ## SVD Imputation (Matrix Completion)
 
-Missing data is a common problem in real-world datasets. While simple methods like "Mean Imputation" (filling missing values with the average) exist, they often fail to capture the complex relationships between features.
+Missing data is a common problem in real-world datasets. While simple methods like "Mean Imputation" (filling missing values with the average) exist, they often fail to capture the complex relationships between features (correlations).
 
 **SVD Imputation** (often called **Iterative SVD** or **Matrix Completion**) is a sophisticated technique that fills missing values by exploiting the **correlations** (redundancy) in the data.
 
@@ -25,7 +25,6 @@ Standard SVD ($X = U\Sigma V^T$) has a major limitation: **It requires a complet
 
 **Solution:** We use an **Iterative Algorithm**. We make a rough guess, find the patterns, update the guess, and repeat.
 
----
 
 ### 3. The Mathematical Setup
 
