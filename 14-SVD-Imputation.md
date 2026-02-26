@@ -55,6 +55,12 @@ $$ \hat{x}_{ij} = \sum_{m=1}^{M} a_{im} b_{jm} $$
 
 Since we cannot run SVD on missing data, we use the following iterative loop until the values stabilize ("converge") to minima (no guarantee of global minima).
 
+#### Step 0: Set-up (Centre Data)
+
+Data needed to be centered (subtracting the mean) before applying SVD-imputation.  This is because, inevitably, **Bias** [e.g. Some users give high ratings to everything (Nice Users). Some movies get high ratings from everyone (Blockbusters)] exists in data. The SVD algorithm will spends all its "energy" (matrix Rank) trying to reproduce the fact that "User A rates everything 4.0" and "User B rates everything 2.0." It wastes dimensions just to model the average.
+
+After data is centered, a "positive" number means "Likes it more than average" and a "negative" number means "Likes it less than average."  SVD can now focus entirely on finding the patterns 
+
 #### Step 1: Initialization (The Rough Guess)
 We must start with a full matrix. A common approach is **Mean Imputation**.
 For every missing entry $(i, j)$, fill it with the column mean $\bar{x}_j$:
@@ -87,3 +93,15 @@ Go back to **Step 2**.
 
 **Stop** when the values stop changing (Convergence).
 
+### Implementation Considerations
+
+**Scaling Strategy:**
+
+- Required: If features have different units (e.g., Income vs. Age). SVD is sensitive to magnitude and will bias towards large numbers.
+- Not Required: If features share the same scale (e.g., 1-5 Star Ratings, Pixel Intensities). Scaling here may amplify noise.
+
+**Handling Categorical Data:**
+
+- Encode: Convert categorical features into One-Hot Encoded vectors (dummy variables e.g. for a Color Feature->Is_Red, Is_Blue, Is_Green).
+- Impute: Run SVD Imputation. The SVD output will be continuous values (e.g., Is_Red=0.7, Is_Green=0.2, Is_Blue=0.1).
+- Decode: For each missing entry, select the category with the highest imputed value (Argmax) as the final prediction.  Because a higher SVD impute value implies a stronger likelihood that the missing value belongs to that category (Red is the winner in our example).
