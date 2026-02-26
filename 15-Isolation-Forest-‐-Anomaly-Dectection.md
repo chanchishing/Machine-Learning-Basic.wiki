@@ -16,8 +16,6 @@ We have a dataset of points on a 2D plane. The goal is to single-out (isolate) *
 
 **Key Idea:** The number of splits required to isolate a sample is equivalent to the path length from the root node to the terminating node. This path length is a measure of normality.
 
----
-
 ### 2. The Algorithm: Isolation Tree (iTree)
 
 An Isolation Forest is an **Ensemble** method (specifically **Bagging**) that consists of many individual **Isolation Trees**.
@@ -30,19 +28,24 @@ Unlike standard Random Forests which might use the full dataset, Isolation Fores
 To build a single Isolation Tree from a subsample $X$:
 
 1.  **Select a Feature:** Randomly select a feature $q$ from the dataset.
-2.  **Select a Split Value:** Randomly select a split value $p$ between the max and min values of feature $q$ in the current node.
+2.  **Select a Split Value:** Randomly select a split value $p$ between the **max** and **min** values of feature $q$ in the current node.
 3.  **Split:** Divide the data into two child nodes:
     *   $X_{left} = \{x \in X | x_q < p\}$
     *   $X_{right} = \{x \in X | x_q \ge p\}$
-4.  **Repeat:** Recursively repeat steps 1-3 for each child node until:
+4.  **Repeat:** Recursively repeat steps 1-3 for each child node by randomly select the split feature $p$ again until:
     *   The node contains only 1 point (Isolating the point).
     *   All data in the node have the same values.
     *   The tree reaches a maximum height limit.
 
-#### Step 3: Ensemble (The Forest)
-Build $t$ trees (e.g., 100 trees).
-To score a new data point $x$, pass it down every tree in the forest and record the **Path Length** $h(x)$ (number of edges from Root to Leaf).
+#### Step 3: Ensemble & Scoring
 
+1.  **Training:** Build $t$ separate trees (e.g., 100 trees).
+    *   **Crucial:** Each tree is built using a different, random **sub-sample** of size $n$ (typically $n=256$), *regardless* of how large the full dataset is.
+
+2.  **Scoring:** To detect anomalies in the **full** original dataset (or to score new unseen data):
+    *   Pass **every** data point $x$ from the full dataset down through **all** $t$ trees in the forest.
+    *   For each point, record the path length $h(x)$ in every tree.
+    *   Calculate the **Average Path Length** $E(h(x))$ across the forest.
 ---
 
 ### 3. The Anomaly Score
