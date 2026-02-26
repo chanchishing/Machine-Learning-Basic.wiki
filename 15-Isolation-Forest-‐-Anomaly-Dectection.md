@@ -1,19 +1,17 @@
 ## Anomaly Detection: Isolation Forest
 
-**Isolation Forest (iForest)** is an unsupervised learning algorithm for anomaly detection that works on a simple but powerful principle: **Anomalies are few and different.**
-
-Instead of trying to model what "normal" data looks like (like Gaussian Mixture Models or One-Class SVM), Isolation Forest explicitly tries to isolate **anomalies**.
+**Isolation Forest (iForest)** is an unsupervised learning algorithm for anomaly detection that works on a powerful principle: **Anomalies are few and different.**
 
 ### 1. The Intuition: "The Slicing Game"
 
-Imagine you have a dataset of points on a 2D plane. Your goal is to separate (isolate) one specific point from all others by randomly drawing straight lines (cuts).
+We have a dataset of points on a 2D plane. The goal is to single-out (isolate) *one* specific point from all others by randomly drawing straight lines (cuts).
 
 *   **Anomalies (Outliers):** These points are "lonely" and sit in sparse regions.
-    *   **Result:** You only need a **few random cuts** to separate an anomaly from the rest of the data.
+    *   **Result:** You only need a **few random cuts** to separate (single-out) an anomaly from the rest of the data.
     *   *Tree Depth:* Short / Shallow.
 
 *   **Normal Points (Inliers):** These points are "crowded" and sit deep inside dense clusters.
-    *   **Result:** You need **many random cuts** to finally separate a normal point from its neighbors.
+    *   **Result:** You need **many random cuts** to finally separate a single normal point from its neighbors.
     *   *Tree Depth:* Long / Deep.
 
 **Key Idea:** The number of splits required to isolate a sample is equivalent to the path length from the root node to the terminating node. This path length is a measure of normality.
