@@ -39,7 +39,7 @@ To build a single Isolation Tree from a subsample $X$:
 
 #### Step 3: Ensemble & Scoring
 
-1.  **Training:** Build $t$ separate trees (e.g., 100 trees).
+1.  **Training:** Build $T$ separate trees (e.g., 100 trees).
     *   **Crucial:** Each tree is built using a different, random **sub-sample** of size $n$ (typically $n=256$), *regardless* of how large the full dataset is.
 
 2.  **Scoring:** To detect anomalies in the **full** original dataset (or to score new unseen data):
@@ -58,15 +58,16 @@ $$ s(x, n) = 2^{-\frac{E(h(x))}{c(n)}} $$
 
 Where:
 *   **$E(h(x))$**: The **Average Path Length** of point $x$ across all trees in the forest.
-*   **$c(n)$**: The **Average Path Length of unsuccessful search in a Binary Search Tree (BST)**. This serves as the normalization factor.
+*   **$c(n)$**: $c(n)$ is the theoretical average depth of a **Random** Binary Tree of size $n$:. This serves as the normalization factor.
 
 #### Understanding $c(n)$
-Since Isolation Trees are built randomly, they are not perfectly balanced (like a standard BST). A random tree is naturally deeper than a balanced one.
+Since Isolation Trees are built randomly, they are not perfectly balanced (like a standard Binary Search Tree with a depth of = $log_2(n) $). A random tree is naturally deeper than a balanced one.
 
-$c(n)$ represents the theoretical average depth of a random tree of size $n$:
+$c(n)$ represents the theoretical average depth of a random tree of size $n$ and it can be shown that:
 
 $$ c(n) = 2 H(n-1) - \frac{2(n-1)}{n} $$
-*(Where $H(i)$ is the harmonic number, estimated as $\ln(i) + 0.577$)*.
+
+(Where $H(i)$ is the harmonic number, estimated as $log_e(i) + 0.577$ ).
 
 **Interpretation:**
 *   **$c(n)$** tells us the expected depth of an "average" point.
@@ -86,9 +87,3 @@ The score $s$ is bounded between 0 and 1.
 
 **Decision Rule:**
 Typically, a threshold (e.g., $s > 0.6$ or $s > 0.7$) is set. Any point with a score above this threshold is flagged as an anomaly.
-
-### Summary
-*   **Intuition:** Anomalies are "lonely" and easier to isolate (Short Paths).
-*   **Algorithm:** Build random trees on small subsamples.
-*   **Metric:** Compare the average path length of a point to the theoretical average of a random tree.
-*   **Result:** Short paths $\rightarrow$ High Score $\rightarrow$ Anomaly.
