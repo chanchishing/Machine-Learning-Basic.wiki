@@ -73,8 +73,6 @@ $$ c(n) = 2 H(n-1) - \frac{2(n-1)}{n} $$
 *   **$c(n)$** tells us the expected depth of an "average" point.
 *   We compare our point's depth **$E(h(x))$** against this average **$c(n)$**.
 
----
-
 ### 4. Interpreting the Score ($s$)
 
 The score $s$ is bounded between 0 and 1.
