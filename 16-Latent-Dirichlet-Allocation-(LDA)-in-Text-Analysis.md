@@ -41,17 +41,19 @@ $$ P(W, Z, \theta, \beta | \alpha, \eta) = \prod_{k=1}^K P(\beta_k|\eta) \prod_{
 *   **$\alpha$ (Alpha):** The Dirichlet prior on the per-document topic distributions. It controls how mixed the documents are (low $\alpha$ means documents contain few topics; high $\alpha$ means documents contain a mix of many topics).
 *   **$\eta$ (Eta):** The Dirichlet prior on the per-topic word distributions. It controls how specific the topics are (low $\eta$ means topics are composed of few, specific words).
 
-**The Probabilities:**
-
-*   **LHS: $P(\theta, Z, \beta | W \dots)$ (The Posterior):** This is what we are trying to learn. It answers: *"Given the text we have read ($W$), what are the likely topics ($\beta$), which document belongs to which topic ($\theta$), and which word comes from which topic ($Z$)?"*
-*   **Numerator: $P(\theta, Z, \beta, W | \dots)$ (The Joint Probability):** This represents the Generative Story—the probability of the entire model configuration occurring together.
-*   **Denominator: $P(W | \dots)$ (The Evidence):** The probability of seeing this exact collection of words under any possible topic configuration. This involves summing over all possible combinations of topics and assignments, which is computationally impossible (intractable) for large datasets, necessitating approximation methods like Gibbs Sampling.
 
 ### How LDA Learns (Inference)
 
 In reality, we only observe the documents and words ($W$). We do not know the topics, proportions, or assignments. The goal of LDA learning is to **reverse engineer** the generative process using Bayes' Theorem to infer the posterior probability:
 
 $$ P(\theta, Z, \beta | W, \alpha, \eta) = \frac{P(\theta, Z, \beta, W | \alpha, \eta)}{P(W | \alpha, \eta)} $$
+
+**The Probabilities:**
+
+*   **LHS: $P(\theta, Z, \beta | W \dots)$ (The Posterior):** This is what we are trying to learn. It answers: *"Given the text we have read ($W$), what are the likely topics ($\beta$), which document belongs to which topic ($\theta$), and which word comes from which topic ($Z$)?"*
+*   **Numerator: $P(\theta, Z, \beta, W | \dots)$ (The Joint Probability):** This represents the Generative Story—the probability of the entire model configuration occurring together.
+*   **Denominator: $P(W | \dots)$ (The Evidence):** The probability of seeing this exact collection of words under any possible topic configuration. This involves summing over all possible combinations of topics and assignments, which is computationally impossible (intractable) for large datasets, necessitating approximation methods like Gibbs Sampling.
+
 
 Similar to Linear LDA, the denominator $P(W)$ (the probability of seeing these exact words across all documents) is intractable to calculate directly. Therefore, we use approximation algorithms like **Gibbs Sampling**.
 
